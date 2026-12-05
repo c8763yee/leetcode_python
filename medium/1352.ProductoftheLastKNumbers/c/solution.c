@@ -1,29 +1,20 @@
 typedef struct {
-    int* product;
+    int product[40001];
     size_t size;
-    size_t capacity;
 } ProductOfNumbers;
 
 ProductOfNumbers* productOfNumbersCreate() {
     ProductOfNumbers* product =
-        (ProductOfNumbers*)malloc(sizeof(ProductOfNumbers));
+        (ProductOfNumbers*)calloc(1, sizeof(ProductOfNumbers));
 
     product->size = 0;
-    product->capacity = 1;
-    product->product = (int*)calloc(product->capacity, sizeof(int));
     product->product[0] = 1;
     return product;
 }
 
 void productOfNumbersAdd(ProductOfNumbers* obj, int num) {
-    if (obj->size + 1 == obj->capacity) {
-        obj->capacity <<= 1;
-        obj->product = (int*)realloc(obj->product, obj->capacity * sizeof(int));
-    }
-
     if (num == 0) {
         obj->size = 0;
-        obj->product[0] = 1;
     } else {
         obj->product[obj->size + 1] = obj->product[obj->size] * num;
         obj->size++;
@@ -37,10 +28,7 @@ int productOfNumbersGetProduct(ProductOfNumbers* obj, int k) {
     return obj->product[obj->size] / obj->product[obj->size - k];
 }
 
-void productOfNumbersFree(ProductOfNumbers* obj) {
-    free(obj->product);
-    free(obj);
-}
+void productOfNumbersFree(ProductOfNumbers* obj) { free(obj); }
 
 /**
  * Your ProductOfNumbers struct will be instantiated and called as such:

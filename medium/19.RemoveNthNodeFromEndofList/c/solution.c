@@ -5,22 +5,15 @@
  *     struct ListNode *next;
  * };
  */
-
 struct ListNode* removeNthFromEnd(struct ListNode* head, int n) {
-    struct ListNode** ind = &head, *toBeFree;
-    int cnt = 0;
-    while (*ind) {
-        ind = &(*ind)->next;
-        cnt++;
+    struct ListNode **fast = &head, **slow = &head;
+    for (int i = 0; i < n; i++) {
+        fast = &(*fast)->next;
+        if (*fast == NULL && i != n-1)
+            return NULL;
     }
-    ind = &head;
-    for (int i = 0; i < cnt - n; i++) {
-        ind = &(*ind)->next;
-    }
-    if (*ind){
-        toBeFree = *ind;
-        *ind = (*ind)->next;
-        free(toBeFree);
-        }
+    for (; *fast; fast = &(*fast)->next, slow = &(*slow)->next)
+        ;
+    *slow = (*slow)->next;
     return head;
 }

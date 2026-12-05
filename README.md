@@ -176,6 +176,7 @@
 | 300 | Medium | [Longest Increasing Subsequence](medium/300.LongestIncreasingSubsequence) | [python3](medium/300.LongestIncreasingSubsequence/python3/solution.py) |
 | 303 | Easy | [Range Sum Query - Immutable](easy/303.RangeSumQueryImmutable) | [python3](easy/303.RangeSumQueryImmutable/python3/solution.py) |
 | 326 | Easy | [Power of Three](easy/326.PowerofThree) | [python3](easy/326.PowerofThree/python3/solution.py) |
+| 328 | Medium | [Odd Even Linked List](medium/328.OddEvenLinkedList) | [c](medium/328.OddEvenLinkedList/c/solution.c) |
 | 334 | Medium | [Increasing Triplet Subsequence](medium/334.IncreasingTripletSubsequence) | [python3](medium/334.IncreasingTripletSubsequence/python3/solution.py) |
 | 338 | Easy | [Counting Bits](easy/338.CountingBits) | [python3](easy/338.CountingBits/python3/solution.py) |
 | 342 | Easy | [Power of Four](easy/342.PowerOfFour) | [c](easy/342.PowerOfFour/c/solution.c), [python3](easy/342.PowerOfFour/python3/solution.py) |
@@ -185,6 +186,7 @@
 | 349 | Easy | [Intersection of Two Arrays](easy/349.IntersectionofTwoArrays) | [python3](easy/349.IntersectionofTwoArrays/python3/solution.py) |
 | 350 | Easy | [Intersection of Two Arrays II](easy/350.IntersectionofTwoArraysII) | [python3](easy/350.IntersectionofTwoArraysII/python3/solution.py) |
 | 367 | Easy | [Valid Perfect Square](easy/367.ValidPerfectSquare) | [python3](easy/367.ValidPerfectSquare/python3/solution.py) |
+| 371 | Medium | [Sum of Two Integers](medium/371.SumofTwoIntegers) | [c](medium/371.SumofTwoIntegers/c/solution.c) |
 | 372 | Medium | [Super Pow](medium/372.SuperPow) | [python3](medium/372.SuperPow/python3/solution.py) |
 | 374 | Easy | [Guess Number Higher or Lower](easy/374.GuessNumberHigherorLower) | [python3](easy/374.GuessNumberHigherorLower/python3/solution.py) |
 | 380 | Medium | [Insert Delete GetRandom O(1)](medium/380.InsertDeleteGetRandomO1) | [python3](medium/380.InsertDeleteGetRandomO1/python3/solution.py) |
@@ -253,6 +255,7 @@
 | 724 | Easy | [Find Pivot Index](easy/724.FindPivotIndex) | [cpp](easy/724.FindPivotIndex/cpp/solution.cpp), [python3](easy/724.FindPivotIndex/python3/solution.py) |
 | 728 | Easy | [Self Dividing Numbers](easy/728.SelfDividingNumbers) | [c](easy/728.SelfDividingNumbers/c/solution.c), [python3](easy/728.SelfDividingNumbers/python3/solution.py) |
 | 733 | Easy | [Flood Fill](easy/733.FloodFill) | [python3](easy/733.FloodFill/python3/solution.py) |
+| 735 | Medium | [Asteroid Collision](medium/735.AsteroidCollision) | [python3](medium/735.AsteroidCollision/python3/solution.py) |
 | 740 | Medium | [Delete and Earn](medium/740.DeleteandEarn) | [python3](medium/740.DeleteandEarn/python3/solution.py) |
 | 746 | Easy | [Min Cost Climbing Stairs](easy/746.MinCostClimbingStairs) | [python3](easy/746.MinCostClimbingStairs/python3/solution.py) |
 | 786 | Medium | [K-th Smallest Prime Fraction](medium/786.KthSmallestPrimeFraction) | [python3](medium/786.KthSmallestPrimeFraction/python3/solution.py) |
@@ -321,6 +324,7 @@
 | 1346 | Easy | [Check If N and Its Double Exist](easy/1346.CheckIfNandItsDoubleExist) | [python3](easy/1346.CheckIfNandItsDoubleExist/python3/solution.py) |
 | 1352 | Medium | [Product of the Last K Numbers](medium/1352.ProductoftheLastKNumbers) | [c](medium/1352.ProductoftheLastKNumbers/c/solution.c) |
 | 1356 | Easy | [Sort Integers by The Number of 1 Bits](easy/1356.SortIntegersbyTheNumberof1Bits) | [python3](easy/1356.SortIntegersbyTheNumberof1Bits/python3/solution.py) |
+| 1357 | Medium | [Apply Discount Every n Orders](medium/1357.ApplyDiscountEverynOrders) | [c](medium/1357.ApplyDiscountEverynOrders/c/solution.c) |
 | 1365 | Easy | [How Many Numbers Are Smaller Than the Current Number](easy/1365.HowManyNumbersAreSmallerThantheCurrentNumber) | [python3](easy/1365.HowManyNumbersAreSmallerThantheCurrentNumber/python3/solution.py) |
 | 1380 | Easy | [Lucky Numbers in a Matrix](easy/1380.LuckyNumbersinaMatrix) | [python3](easy/1380.LuckyNumbersinaMatrix/python3/solution.py) |
 | 1381 | Medium | [Design a Stack With Increment Operation](medium/1381.DesignaStackWithIncrementOperation) | [python3](medium/1381.DesignaStackWithIncrementOperation/python3/solution.py) |
@@ -412,6 +416,7 @@
 | 2119 | Easy | [A Number After a Double Reversal](easy/2119.ANumberAfteraDoubleReversal) | [c](easy/2119.ANumberAfteraDoubleReversal/c/solution.c), [rust](easy/2119.ANumberAfteraDoubleReversal/rust/solution.rs) |
 | 2125 | Medium | [Number of Laser Beams in a Bank](medium/2125.NumberofLaserBeamsinaBank) | [c](medium/2125.NumberofLaserBeamsinaBank/c/solution.c), [python3](medium/2125.NumberofLaserBeamsinaBank/python3/solution.py) |
 | 2129 | Easy | [Capitalize the Title](easy/2129.CapitalizetheTitle) | [c](easy/2129.CapitalizetheTitle/c/solution.c), [python3](easy/2129.CapitalizetheTitle/python3/solution.py) |
+| 2130 | Medium | [Maximum Twin Sum of a Linked List](medium/2130.MaximumTwinSumofaLinkedList) | [c](medium/2130.MaximumTwinSumofaLinkedList/c/solution.c) |
 | 2133 | Easy | [Check if Every Row and Column Contains All Numbers](easy/2133.CheckifEveryRowandColumnContainsAllNumbers) | [python3](easy/2133.CheckifEveryRowandColumnContainsAllNumbers/python3/solution.py) |
 | 2140 | Medium | [Solving Questions With Brainpower](medium/2140.SolvingQuestionsWithBrainPower) | [python3](medium/2140.SolvingQuestionsWithBrainPower/python3/solution.py) |
 | 2145 | Medium | [Count the Hidden Sequences](medium/2145.CoundTheHiddenSequences) | [c](medium/2145.CoundTheHiddenSequences/c/solution.c), [python3](medium/2145.CoundTheHiddenSequences/python3/solution.py) |
@@ -474,6 +479,7 @@
 | 2884 | Easy | [Modify Columns](easy/2884.ModifyColumns) | [pythondata](easy/2884.ModifyColumns/pythondata/solution.py) |
 | 2894 | Easy | [Divisible and Non-divisible Sums Difference](easy/2894.DivisibleandNondivisibleSumsDifference) | [c](easy/2894.DivisibleandNondivisibleSumsDifference/c/solution.c) |
 | 2913 | Easy | [Subarrays Distinct Element Sum of Squares I](easy/2913.SubarraysDistinctElementSumofSquaresI) | [c](easy/2913.SubarraysDistinctElementSumofSquaresI/c/solution.c) |
+| 2914 | Medium | [Minimum Number of Changes to Make Binary String Beautiful](medium/2914.MinimumNumberofChangestoMakeBinaryStringBeautiful) | [c](medium/2914.MinimumNumberofChangestoMakeBinaryStringBeautiful/c/solution.c) |
 | 2958 | Medium | [Length of Longest Subarray With at Most K Frequency](medium/2958.LengthofLongestSubarrayWithatMostKFrequency) | [python3](medium/2958.LengthofLongestSubarrayWithatMostKFrequency/python3/solution.py) |
 | 2960 | Easy | [Count Tested Devices After Test Operations](easy/2960.CountTestedDevicesAfterTestOperations) | [python3](easy/2960.CountTestedDevicesAfterTestOperations/python3/solution.py) |
 | 2961 | Medium | [Double Modular Exponentiation](medium/2961.DoubleModularExponentiation) | [python3](medium/2961.DoubleModularExponentiation/python3/solution.py) |
@@ -512,9 +518,11 @@
 | 3325 | Medium | [Count Substrings With K-Frequency Characters I](medium/3325.CountSubstringsWithKFrequencyCharactersI) | [python3](medium/3325.CountSubstringsWithKFrequencyCharactersI/python3/solution.py) |
 | 3341 | Medium | [Find Minimum Time to Reach Last Room I](medium/3341.FindMinimumTimeToReachLastRoomI) | [python3](medium/3341.FindMinimumTimeToReachLastRoomI/python3/solution.py) |
 | 3342 | Medium | [Find Minimum Time to Reach Last Room II](medium/3342.FindMinimumTimeToReachLastRoomIi) | [python3](medium/3342.FindMinimumTimeToReachLastRoomIi/python3/solution.py) |
+| 3360 | Easy | [Stone Removal Game](easy/3360.StoneRemovalGame) | [c](easy/3360.StoneRemovalGame/c/solution.c) |
 | 3438 | Easy | [Find Valid Pair of Adjacent Digits in String](easy/3438.FindValidPairofAdjacentDigitsinString) | [python3](easy/3438.FindValidPairofAdjacentDigitsinString/python3/solution.py) |
 | 3484 | Medium | [Design Spreadsheet](medium/3484.DesignSpreadsheet) | [python3](medium/3484.DesignSpreadsheet/python3/solution.py) |
 | 3516 | Easy | [Find Closest Person](easy/3516.FindClosestPerson) | [c](easy/3516.FindClosestPerson/c/solution.c) |
+| 3561 | Medium | [Resulting String After Adjacent Removals](medium/3561.ResultingStringAfterAdjacentRemovals) | [c](medium/3561.ResultingStringAfterAdjacentRemovals/c/solution.c), [python3](medium/3561.ResultingStringAfterAdjacentRemovals/python3/solution.py) |
 | 3619 | Medium | [Count Islands With Total Value Divisible by K](medium/3619.CountIslandsWithTotalValueDivisiblebyK) | [c](medium/3619.CountIslandsWithTotalValueDivisiblebyK/c/solution.c) |
 | 3683 | Easy | [Earliest Time to Finish One Task](easy/3683.EarliestTimetoFinishOneTask) | [c](easy/3683.EarliestTimetoFinishOneTask/c/solution.c) |
 | 3684 | Easy | [Maximize Sum of At Most K Distinct Elements](easy/3684.MaximizeSumofAtMostKDistinctElements) | [c](easy/3684.MaximizeSumofAtMostKDistinctElements/c/solution.c) |
@@ -527,8 +535,12 @@
 | 3870 | Easy | [Count Commas in Range](easy/3870.CountCommasinRange) | [c](easy/3870.CountCommasinRange/c/solution.c) |
 | 3871 | Medium | [Count Commas in Range II](medium/3871.CountCommasinRangeII) | [c](medium/3871.CountCommasinRangeII/c/solution.c), [rust](medium/3871.CountCommasinRangeII/rust/solution.rs) |
 | 3882 | Medium | [Minimum XOR Path in a Grid](medium/3882.MinimumXORPathinaGrid) | [c](medium/3882.MinimumXORPathinaGrid/c/solution.c) |
+| 3884 | Easy | [First Matching Character From Both Ends](easy/3884.FirstMatchingCharacterFromBothEnds) | [c](easy/3884.FirstMatchingCharacterFromBothEnds/c/solution.c) |
 | 3963 | Easy | [Create Grid With Exactly One Path](easy/3963.CreateGridWithExactlyOnePath) | [c](easy/3963.CreateGridWithExactlyOnePath/c/solution.c) |
 | 4088 | Easy | [Difference Between Peaks and Valleys](easy/4088.DifferenceBetweenPeaksandValleys) | [python3](easy/4088.DifferenceBetweenPeaksandValleys/python3/solution.py) |
 | 4089 | Medium | [Count Subarrays With Loose Bounds](medium/4089.CountSubarraysWithLooseBounds) | [c](medium/4089.CountSubarraysWithLooseBounds/c/solution.c), [python3](medium/4089.CountSubarraysWithLooseBounds/python3/solution.py) |
 | 4092 | Easy | [Binary Digit Score](easy/4092.BinaryDigitScore) | [c](easy/4092.BinaryDigitScore/c/solution.c) |
 | 4093 | Medium | [Maximize Sum After At Most K Digit Rearrangements](medium/4093.MaximizeSumAfterAtMostKDigitRearrangements) | [python3](medium/4093.MaximizeSumAfterAtMostKDigitRearrangements/python3/solution.py) |
+| 4116 | Easy | [Assign Umbrella on Rainy Days](easy/4116.AssignUmbrellaonRainyDays) | [c](easy/4116.AssignUmbrellaonRainyDays/c/solution.c) |
+| 4117 | Medium | [Minimum Range After Sum Operations](medium/4117.MinimumRangeAfterSumOperations) | [c](medium/4117.MinimumRangeAfterSumOperations/c/solution.c) |
+| 4120 | Easy | [Count Dominant Elements](easy/4120.CountDominantElements) | [c](easy/4120.CountDominantElements/c/solution.c) |

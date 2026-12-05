@@ -1,11 +1,176 @@
 {
   "username": "c8763yee",
-  "totalSubmissions": 3050,
-  "acceptedSubmissions": 1699,
-  "problems": 520,
-  "problemLanguages": 661,
+  "totalSubmissions": 3091,
+  "acceptedSubmissions": 1723,
+  "problems": 532,
+  "problemLanguages": 674,
   "unavailable": [],
   "submissions": [
+    {
+      "id": "2209823603",
+      "questionId": "3561",
+      "title": "Resulting String After Adjacent Removals",
+      "titleSlug": "resulting-string-after-adjacent-removals",
+      "difficulty": "Medium",
+      "language": "c",
+      "timestamp": 1796456099,
+      "path": "medium/3561.ResultingStringAfterAdjacentRemovals/c/solution.c",
+      "sha256": "7f74be9489a3670218c201fa3c09caa3d482ad9b05d98a9f13ea638823924fc9"
+    },
+    {
+      "id": "2209803229",
+      "questionId": "3561",
+      "title": "Resulting String After Adjacent Removals",
+      "titleSlug": "resulting-string-after-adjacent-removals",
+      "difficulty": "Medium",
+      "language": "python3",
+      "timestamp": 1796453972,
+      "path": "medium/3561.ResultingStringAfterAdjacentRemovals/python3/solution.py",
+      "sha256": "2c7ba72c7e070ac6287d45fb67735900c26880f1bf988f6bfb214f997c4b4c23"
+    },
+    {
+      "id": "2209098649",
+      "questionId": "3884",
+      "title": "First Matching Character From Both Ends",
+      "titleSlug": "first-matching-character-from-both-ends",
+      "difficulty": "Easy",
+      "language": "c",
+      "timestamp": 1796363288,
+      "path": "easy/3884.FirstMatchingCharacterFromBothEnds/c/solution.c",
+      "sha256": "ce8cf33bdf5aca53e755e99d0581b186be8144ab057840bc8be37d7388d818fd"
+    },
+    {
+      "id": "2208468953",
+      "questionId": "2130",
+      "title": "Maximum Twin Sum of a Linked List",
+      "titleSlug": "maximum-twin-sum-of-a-linked-list",
+      "difficulty": "Medium",
+      "language": "c",
+      "timestamp": 1796283760,
+      "path": "medium/2130.MaximumTwinSumofaLinkedList/c/solution.c",
+      "sha256": "de511e86b1c019840dc1bf1b127a07aa48d2309318f4f21b889721a35b0445e4"
+    },
+    {
+      "id": "2208455174",
+      "questionId": "328",
+      "title": "Odd Even Linked List",
+      "titleSlug": "odd-even-linked-list",
+      "difficulty": "Medium",
+      "language": "c",
+      "timestamp": 1796282246,
+      "path": "medium/328.OddEvenLinkedList/c/solution.c",
+      "sha256": "0d946173bbc5eaf8159bf972469215688f907095772fbf5ff8f00371bd5d30da"
+    },
+    {
+      "id": "2208413409",
+      "questionId": "735",
+      "title": "Asteroid Collision",
+      "titleSlug": "asteroid-collision",
+      "difficulty": "Medium",
+      "language": "python3",
+      "timestamp": 1796278647,
+      "path": "medium/735.AsteroidCollision/python3/solution.py",
+      "sha256": "0ffcd7c300e96fc0449ad6739cbc08b3425a0a81eee83b4e5e89919ab5564c31"
+    },
+    {
+      "id": "2206216148",
+      "questionId": "1357",
+      "title": "Apply Discount Every n Orders",
+      "titleSlug": "apply-discount-every-n-orders",
+      "difficulty": "Medium",
+      "language": "c",
+      "timestamp": 1796016637,
+      "path": "medium/1357.ApplyDiscountEverynOrders/c/solution.c",
+      "sha256": "01592927e071694d38d85ffb19c623b10ce5cb93973802da1216547d117186d6"
+    },
+    {
+      "id": "2203644892",
+      "questionId": "3360",
+      "title": "Stone Removal Game",
+      "titleSlug": "stone-removal-game",
+      "difficulty": "Easy",
+      "language": "c",
+      "timestamp": 1795669290,
+      "path": "easy/3360.StoneRemovalGame/c/solution.c",
+      "sha256": "db8ad5e1dd8029d14a711ccac3fafbd266e132499f7603981685956c4ab110f4"
+    },
+    {
+      "id": "2201869942",
+      "questionId": "371",
+      "title": "Sum of Two Integers",
+      "titleSlug": "sum-of-two-integers",
+      "difficulty": "Medium",
+      "language": "c",
+      "timestamp": 1795432066,
+      "path": "medium/371.SumofTwoIntegers/c/solution.c",
+      "sha256": "ce535d367004ee1a1cfeb0973c27d9eae90b9fa686b19dd672120e75821d47d6"
+    },
+    {
+      "id": "2201831686",
+      "questionId": "4120",
+      "title": "Count Dominant Elements",
+      "titleSlug": "count-dominant-elements",
+      "difficulty": "Easy",
+      "language": "c",
+      "timestamp": 1795427605,
+      "path": "easy/4120.CountDominantElements/c/solution.c",
+      "sha256": "27ffe303413e260b4b9f90736b1a63231a9811560914a71d0eb8ef66b5cfb268"
+    },
+    {
+      "id": "2201602204",
+      "questionId": "1352",
+      "title": "Product of the Last K Numbers",
+      "titleSlug": "product-of-the-last-k-numbers",
+      "difficulty": "Medium",
+      "language": "c",
+      "timestamp": 1795401152,
+      "path": "medium/1352.ProductoftheLastKNumbers/c/solution.c",
+      "sha256": "2af9f5b272d6f174c6edb85141fd56ff4008411241e9dc192505bd51a62414cb"
+    },
+    {
+      "id": "2200621162",
+      "questionId": "4117",
+      "title": "Minimum Range After Sum Operations",
+      "titleSlug": "minimum-range-after-sum-operations",
+      "difficulty": "Medium",
+      "language": "c",
+      "timestamp": 1795272768,
+      "path": "medium/4117.MinimumRangeAfterSumOperations/c/solution.c",
+      "sha256": "b6933c6cb135631c45e608ce4dac900fad4f9f987a5fe3685ab08176f91acd94"
+    },
+    {
+      "id": "2200598512",
+      "questionId": "4116",
+      "title": "Assign Umbrella on Rainy Days",
+      "titleSlug": "assign-umbrella-on-rainy-days",
+      "difficulty": "Easy",
+      "language": "c",
+      "timestamp": 1795271807,
+      "path": "easy/4116.AssignUmbrellaonRainyDays/c/solution.c",
+      "sha256": "323f45801d2f39ec82472b76e5913cfaca5be373fee5b8034b1c8b30c60a1964"
+    },
+    {
+      "id": "2200237342",
+      "questionId": "19",
+      "title": "Remove Nth Node From End of List",
+      "titleSlug": "remove-nth-node-from-end-of-list",
+      "difficulty": "Medium",
+      "language": "c",
+      "timestamp": 1795212324,
+      "path": "medium/19.RemoveNthNodeFromEndofList/c/solution.c",
+      "sha256": "19c0cced2ffbb72407b6a6b30caff48f39cbadda0bce9d6bebb7770943240797"
+    },
+    {
+      "id": "2198579018",
+      "questionId": "2914",
+      "title": "Minimum Number of Changes to Make Binary String Beautiful",
+      "titleSlug": "minimum-number-of-changes-to-make-binary-string-beautiful",
+      "difficulty": "Medium",
+      "language": "c",
+      "timestamp": 1794992735,
+      "path": "medium/2914.MinimumNumberofChangestoMakeBinaryStringBeautiful/c/solution.c",
+      "sha256": "eb6305b1457c43be7702961d44056d5d79f151de0e6d9a69f67cd0c651dd821b"
+    },
     {
       "id": "2197285649",
       "questionId": "2243",
@@ -1085,17 +1250,6 @@
       "sha256": "30b1846f87664b5151d06c2f36ab1ac5443aec38b0fe244501468f05d16f61c0"
     },
     {
-      "id": "1760050140",
-      "questionId": "19",
-      "title": "Remove Nth Node From End of List",
-      "titleSlug": "remove-nth-node-from-end-of-list",
-      "difficulty": "Medium",
-      "language": "c",
-      "timestamp": 1757047143,
-      "path": "medium/19.RemoveNthNodeFromEndofList/c/solution.c",
-      "sha256": "8534d03d79f165c5221c3ddf0a26160b2219190fe6c00fd08f60b7f44edfcfcb"
-    },
-    {
       "id": "1758881846",
       "questionId": "61",
       "title": "Rotate List",
@@ -1325,17 +1479,6 @@
       "timestamp": 1739517108,
       "path": "easy/3438.FindValidPairofAdjacentDigitsinString/python3/solution.py",
       "sha256": "7173c00d770a4ffc27903c8a6d949ee6b1d16bdabc3fc339dce47c71bfe3518a"
-    },
-    {
-      "id": "1542497299",
-      "questionId": "1352",
-      "title": "Product of the Last K Numbers",
-      "titleSlug": "product-of-the-last-k-numbers",
-      "difficulty": "Medium",
-      "language": "c",
-      "timestamp": 1739507809,
-      "path": "medium/1352.ProductoftheLastKNumbers/c/solution.c",
-      "sha256": "0f00990dbb5f7d385d7255688db9a5c13682a9f8b3a658effdbf8a105a9d0544"
     },
     {
       "id": "1541616410",
