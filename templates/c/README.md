@@ -1,0 +1,56 @@
+# LeetCode C 語言資料結構模板
+
+每個 `.c` 檔都是獨立模板。選擇 LeetCode 的 C 語言，將需要的模板貼在題目函式前面，再保留題目指定的函式名稱與參數。設計題可以讓題目指定的 `Create`、`Free` 等函式包裝模板的操作。
+
+| 模板 | 操作與時間複雜度 | 練習題 |
+| --- | --- | --- |
+| [動態陣列](vector.c) | `vector_push` 攤銷 O(1)、`vector_pop` O(1)、`vector_reserve` 最壞 O(n) | 78 Subsets |
+| [堆疊 Stack](stack.c) | `stack_push`、`stack_top`、`stack_pop` 都是 O(1) | 20 Valid Parentheses、739 Daily Temperatures |
+| [佇列 Queue／雙端佇列 Deque](deque.c) | 環形陣列，兩端插入、查看、移除都是 O(1) | 622 Design Circular Queue、641 Design Circular Deque、239 Sliding Window Maximum |
+| [單向鏈結串列](linked_list.c) | `list_reverse` 反轉、`list_middle` 找中點、`list_merge_sorted` 合併，時間與走訪節點數成正比，額外空間 O(1) | [206 反轉](../../easy/206.ReverseLinkedList/c/solution.c)、[876 中點](../../easy/876.MiddleOfTheLinkedList/c/solution.c)、[21 合併](../../easy/21.MergeTwoSortedLists/c/solution.c) |
+| [雙向鏈結串列](doubly_linked_list.c) | 循環哨兵節點，插入、移除與移到首位都是 O(1) | [146 LRU Cache](../../medium/146.LRUCache/c/solution.c) |
+| [二元樹與 BST](binary_tree.c) | 前序、中序、後序 O(n)，BST 搜尋 O(h)，其中 h 為樹高 | 94 Binary Tree Inorder Traversal、[700 BST 搜尋](../../easy/700.SearchinaBinarySearchTree/c/solution.c) |
+| [二元堆 Heap／優先佇列](heap.c) | 支援最小堆與最大堆，建堆 O(n)、查看堆頂 O(1)、插入和取出 O(log n) | 215 Kth Largest Element in an Array、[3066 最小堆](../../medium/3066.MinimumOperationstoExceedThresholdValueII/c/solution.c) |
+| [整數雜湊表 Hash Map／Set](hash_map.c) | 線性探測，支援插入、更新、查找、刪除。表內保有足夠空位且雜湊分布均勻時平均 O(1)，最壞 O(容量) | [1 Two Sum](../../easy/1.TwoSum/c/solution.c)、705 Design HashSet、706 Design HashMap |
+| [圖的鄰接串列與 BFS](graph.c) | 支援有向邊與無向邊，加邊 O(1)，走訪 O(V + E) | 1971 Find if Path Exists in Graph、743 Network Delay Time（只使用鄰接串列） |
+| [並查集 Union-Find／DSU](dsu.c) | 路徑折半與按集合大小合併，查找與合併攤銷 O(α(n)) | 547 Number of Provinces、684 Redundant Connection |
+| [字典樹 Trie](trie.c) | 支援小寫英文字母，插入、完整單字與前綴查找皆為 O(L)，其中 L 為字串長度 | 208 Implement Trie |
+| [樹狀陣列 Fenwick Tree](fenwick_tree.c) | 單點加值、前綴和、區間和均為 O(log n) | 307 Range Sum Query - Mutable、315 Count of Smaller Numbers After Self |
+| [線段樹 Segment Tree](segment_tree.c) | 建樹 O(n)，單點賦值、區間和均為 O(log n) | 307 Range Sum Query - Mutable |
+
+## 貼到題目裡
+
+以第 206 題為例，貼上 [linked_list.c](linked_list.c)，再接上 LeetCode 指定的函式。
+
+```c
+struct ListNode *reverseList(struct ListNode *head) {
+    return list_reverse(head);
+}
+```
+
+`linked_list.c` 和 `binary_tree.c` 預設使用題目提供的 `struct ListNode` 和 `struct TreeNode`。本機單獨編譯這兩個檔案時，可加上 `-DLC_LOCAL_NODES` 啟用內建節點定義。
+
+同一份 [deque.c](deque.c) 也可當作 FIFO 佇列。BFS 從尾端加入、從前端取出。做單調佇列時可改存陣列索引，從前端移除過期索引，從尾端維護單調性。
+
+```c
+int buffer[3];
+IntDeque queue = deque_init(buffer, sizeof(buffer) / sizeof(buffer[0]));
+deque_push_back(&queue, 10);
+deque_push_back(&queue, 20);
+
+int value;
+if (deque_pop_front(&queue, &value)) {
+    /* value == 10 */
+}
+```
+
+## 容量、索引與記憶體
+
+- 動態陣列以 `IntVector vector = vector_init();` 初始化。它會自行擴容，用完呼叫 `vector_destroy`。若題目要求回傳動態陣列，可填寫 `*returnSize` 後將 `vector.data` 交給題目呼叫端，成功回傳路徑需保留該記憶體。
+- `stack_init(capacity)` 配置堆疊與固定容量的緩衝區，成功時回傳 `IntStack *`，失敗時回傳 `NULL`。用完後呼叫 `stack_free(stack)` 釋放兩者。
+- Deque、Heap 等借用呼叫端提供的緩衝區。請依題目上限配置陣列並讓它存活到最後一次操作，大型陣列可用 `malloc` 配置並在用完後由呼叫端 `free`。Heap 的緩衝區型別為 `long long`，可先放入資料，再用 `heap_build` 原地建堆。對於 `pop`、`top`、`get` 等回傳 `bool` 的操作，傳入有效的輸出指標，並在成功後讀取結果。
+- 單向串列的反轉與合併會改接原節點，合併的兩串列應各自有序且互不相交。偶數長度的 `list_middle` 回傳後半段的第一個節點。雙向串列以 `dlist_init` 初始化哨兵，`sentinel.next == &sentinel` 表示空串列。插入前，節點應已脫離任何串列。樹的遞迴走訪會使用 O(h) 呼叫堆疊。
+- 雜湊表可用 `HashEntry buffer[capacity]` 搭配 `hash_map_init`，或用動態配置的緩衝區。容量可先取預計不同 key 數的兩倍以上。刪除會留下供插入重用的標記，大量刪除後查找可能變慢。當作 Set 時，所有 value 存 `1` 即可。
+- 圖與並查集的頂點從 `0` 開始編號。圖需要 `vertex_count` 個 head 欄位，每條有向邊使用一個 edge 欄位，每條無向邊使用兩個。BFS 的兩個工作陣列需各有 `vertex_count` 個元素，`distance[v] == -1` 代表不可達，其他值是最少邊數。並查集的 `parent` 與 `size` 需各有 n 個元素，`dsu_union` 回傳 `false` 代表兩個節點原本就在同一集合。
+- Trie 緩衝區至少要有一個節點給根。容量可按「1 加上所有待插入單字的長度總和」估算。插入時若字元超出 `a` 到 `z` 或容量不足，會回傳 `false`。
+- 樹狀陣列需 n + 1 個 `long long` 元素，線段樹需 2n 個。兩者皆使用零起始索引與半開區間 `[left, right)`，例如查索引 2 到 4 的總和時傳入 `(2, 5)`。線段樹可直接賦值，樹狀陣列要用新舊值的差量更新。請依題目上限確認差值及運算中的總和都在 `long long` 範圍內。

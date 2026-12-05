@@ -2,6 +2,8 @@
 ## status
 ![c8763yee's LeetCode stats](https://leetcode-stats-six.vercel.app/?username=c8763yee&theme=dark)
 
+[LeetCode C 語言資料結構模板](templates/c/README.md)
+
 程式碼依 `難度/題號.題名/語言/solution.副檔名` 分類；`solution` 為該語言最新的 Accepted 提交，每題各語言僅保留最新 Accepted，提交 ID、時間與程式碼雜湊見 [submissions.json](submissions.json)。
 
 重新同步：`python3 scripts/import_leetcode.py`（從 `.env.leetcode` 讀取登入 Cookie）；下載中斷時可加 `--resume`，沿用上次的歷史清單與快取。本機舊解答備份於 `.leetcode-import/c8763yee/previous-local/`。
