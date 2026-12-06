@@ -1,11 +1,44 @@
 {
   "username": "c8763yee",
-  "totalSubmissions": 3091,
-  "acceptedSubmissions": 1723,
-  "problems": 532,
-  "problemLanguages": 674,
+  "totalSubmissions": 3099,
+  "acceptedSubmissions": 1726,
+  "problems": 535,
+  "problemLanguages": 677,
   "unavailable": [],
   "submissions": [
+    {
+      "id": "2210410048",
+      "questionId": "4134",
+      "title": "K-Step Array Simulation",
+      "titleSlug": "k-step-array-simulation",
+      "difficulty": "Easy",
+      "language": "c",
+      "timestamp": 1796524565,
+      "path": "easy/4134.KStepArraySimulation/c/solution.c",
+      "sha256": "9df55a65bce6b138609cbedbbfae09949733b6eccf868af56016f57553679448"
+    },
+    {
+      "id": "2210162096",
+      "questionId": "4131",
+      "title": "Decrypt the Message",
+      "titleSlug": "decrypt-the-message",
+      "difficulty": "Medium",
+      "language": "c",
+      "timestamp": 1796485575,
+      "path": "medium/4131.DecrypttheMessage/c/solution.c",
+      "sha256": "386747a130ce02d92dcc07d1878d6c13e249872215ab0aa54d97a6d06c3511c6"
+    },
+    {
+      "id": "2210160089",
+      "questionId": "4130",
+      "title": "Time Needed to Receive Candy",
+      "titleSlug": "time-needed-to-receive-candy",
+      "difficulty": "Medium",
+      "language": "c",
+      "timestamp": 1796485473,
+      "path": "medium/4130.TimeNeededtoReceiveCandy/c/solution.c",
+      "sha256": "81a2f7b852066047338b7bef7871200e9d6d2c4d4741fb6594dc25512a31cf92"
+    },
     {
       "id": "2209823603",
       "questionId": "3561",

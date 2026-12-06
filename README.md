@@ -544,3 +544,6 @@
 | 4116 | Easy | [Assign Umbrella on Rainy Days](easy/4116.AssignUmbrellaonRainyDays) | [c](easy/4116.AssignUmbrellaonRainyDays/c/solution.c) |
 | 4117 | Medium | [Minimum Range After Sum Operations](medium/4117.MinimumRangeAfterSumOperations) | [c](medium/4117.MinimumRangeAfterSumOperations/c/solution.c) |
 | 4120 | Easy | [Count Dominant Elements](easy/4120.CountDominantElements) | [c](easy/4120.CountDominantElements/c/solution.c) |
+| 4130 | Medium | [Time Needed to Receive Candy](medium/4130.TimeNeededtoReceiveCandy) | [c](medium/4130.TimeNeededtoReceiveCandy/c/solution.c) |
+| 4131 | Medium | [Decrypt the Message](medium/4131.DecrypttheMessage) | [c](medium/4131.DecrypttheMessage/c/solution.c) |
+| 4134 | Easy | [K-Step Array Simulation](easy/4134.KStepArraySimulation) | [c](easy/4134.KStepArraySimulation/c/solution.c) |
