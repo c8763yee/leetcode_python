@@ -1,64 +1,67 @@
 #include <stdbool.h>
 #include <stddef.h>
 
-typedef struct {
-    int *data;
-    size_t capacity;
-    size_t size;
-    size_t head;
-} IntDeque;
+#define DEQUE_DEFINE(Type, Name, prefix)                                         \
+    typedef struct {                                                             \
+        Type *data;                                                              \
+        size_t capacity;                                                         \
+        size_t size;                                                             \
+        size_t head;                                                             \
+    } Name;                                                                      \
+                                                                                 \
+    Name prefix##_init(Type *buffer, size_t capacity) {                          \
+        return (Name){.data = buffer, .capacity = capacity};                     \
+    }                                                                            \
+                                                                                 \
+    static size_t prefix##_index(const Name *deque, size_t offset) {             \
+        size_t until_wrap = deque->capacity - deque->head;                       \
+        return offset < until_wrap ? deque->head + offset : offset - until_wrap; \
+    }                                                                            \
+                                                                                 \
+    bool prefix##_push_back(Name *deque, Type value) {                           \
+        if (deque->size == deque->capacity)                                      \
+            return false;                                                        \
+        deque->data[prefix##_index(deque, deque->size)] = value;                 \
+        deque->size++;                                                           \
+        return true;                                                             \
+    }                                                                            \
+                                                                                 \
+    bool prefix##_push_front(Name *deque, Type value) {                          \
+        if (deque->size == deque->capacity)                                      \
+            return false;                                                        \
+        deque->head = deque->head == 0 ? deque->capacity - 1 : deque->head - 1;  \
+        deque->data[deque->head] = value;                                        \
+        deque->size++;                                                           \
+        return true;                                                             \
+    }                                                                            \
+                                                                                 \
+    bool prefix##_front(const Name *deque, Type *out) {                          \
+        if (deque->size == 0)                                                    \
+            return false;                                                        \
+        *out = deque->data[deque->head];                                         \
+        return true;                                                             \
+    }                                                                            \
+                                                                                 \
+    bool prefix##_back(const Name *deque, Type *out) {                           \
+        if (deque->size == 0)                                                    \
+            return false;                                                        \
+        *out = deque->data[prefix##_index(deque, deque->size - 1)];              \
+        return true;                                                             \
+    }                                                                            \
+                                                                                 \
+    bool prefix##_pop_front(Name *deque, Type *out) {                            \
+        if (!prefix##_front(deque, out))                                         \
+            return false;                                                        \
+        deque->head = prefix##_index(deque, 1);                                  \
+        deque->size--;                                                           \
+        return true;                                                             \
+    }                                                                            \
+                                                                                 \
+    bool prefix##_pop_back(Name *deque, Type *out) {                             \
+        if (!prefix##_back(deque, out))                                          \
+            return false;                                                        \
+        deque->size--;                                                           \
+        return true;                                                             \
+    }
 
-IntDeque deque_init(int *buffer, size_t capacity) {
-    return (IntDeque){.data = buffer, .capacity = capacity};
-}
-
-static size_t deque_index(const IntDeque *deque, size_t offset) {
-    size_t until_wrap = deque->capacity - deque->head;
-    return offset < until_wrap ? deque->head + offset : offset - until_wrap;
-}
-
-bool deque_push_back(IntDeque *deque, int value) {
-    if (deque->size == deque->capacity)
-        return false;
-    deque->data[deque_index(deque, deque->size)] = value;
-    deque->size++;
-    return true;
-}
-
-bool deque_push_front(IntDeque *deque, int value) {
-    if (deque->size == deque->capacity)
-        return false;
-    deque->head = deque->head == 0 ? deque->capacity - 1 : deque->head - 1;
-    deque->data[deque->head] = value;
-    deque->size++;
-    return true;
-}
-
-bool deque_front(const IntDeque *deque, int *out) {
-    if (deque->size == 0)
-        return false;
-    *out = deque->data[deque->head];
-    return true;
-}
-
-bool deque_back(const IntDeque *deque, int *out) {
-    if (deque->size == 0)
-        return false;
-    *out = deque->data[deque_index(deque, deque->size - 1)];
-    return true;
-}
-
-bool deque_pop_front(IntDeque *deque, int *out) {
-    if (!deque_front(deque, out))
-        return false;
-    deque->head = deque_index(deque, 1);
-    deque->size--;
-    return true;
-}
-
-bool deque_pop_back(IntDeque *deque, int *out) {
-    if (!deque_back(deque, out))
-        return false;
-    deque->size--;
-    return true;
-}
+DEQUE_DEFINE(int, IntDeque, deque)

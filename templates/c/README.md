@@ -44,6 +44,40 @@ if (deque_pop_front(&queue, &value)) {
 }
 ```
 
+## 指定元素型態
+
+貼上需要的模板後，在題目函式外呼叫對應的巨集。三個參數依序是元素型態、容器型態名稱、函式前綴。同一份模板可以用不同的名稱和前綴產生多組操作。
+
+| 模板 | 自訂型態範例 | 內建型態與前綴 |
+| --- | --- | --- |
+| [Stack](stack.c) | `STACK_DEFINE(Point, PointStack, point_stack)` | `IntStack`、`stack_*` |
+| [Vector](vector.c) | `VECTOR_DEFINE(Point, PointVector, point_vector)` | `IntVector`、`vector_*` |
+| [Deque](deque.c) | `DEQUE_DEFINE(Point, PointDeque, point_deque)` | `IntDeque`、`deque_*` |
+
+以下以 Stack 為例。Vector 可用 `PointVector v = point_vector_init();` 初始化，並用 `point_vector_destroy(&v)` 釋放。Deque 由呼叫端提供緩衝區，例如 `Point buffer[2];` 搭配 `PointDeque d = point_deque_init(buffer, 2);`。
+
+```c
+typedef struct {
+    int row;
+    int col;
+} Point;
+
+STACK_DEFINE(Point, PointStack, point_stack)
+
+void example(void) {
+    PointStack *stack = point_stack_init(2);
+    if (!stack)
+        return;
+
+    point_stack_push(stack, (Point){.row = 1, .col = 2});
+    Point point;
+    if (point_stack_pop(stack, &point)) {
+        /* point.row == 1，point.col == 2 */
+    }
+    point_stack_free(stack);
+}
+```
+
 ## 容量、索引與記憶體
 
 - 動態陣列以 `IntVector vector = vector_init();` 初始化。它會自行擴容，用完呼叫 `vector_destroy`。若題目要求回傳動態陣列，可填寫 `*returnSize` 後將 `vector.data` 交給題目呼叫端，成功回傳路徑需保留該記憶體。
