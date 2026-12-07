@@ -34,7 +34,7 @@ struct ListNode *reverseList(struct ListNode *head) {
 
 ```c
 int buffer[3];
-IntDeque queue = deque_init(buffer, sizeof(buffer) / sizeof(buffer[0]));
+struct IntDeque queue = deque_init(buffer, sizeof(buffer) / sizeof(buffer[0]));
 deque_push_back(&queue, 10);
 deque_push_back(&queue, 20);
 
@@ -46,31 +46,31 @@ if (deque_pop_front(&queue, &value)) {
 
 ## 指定元素型態
 
-貼上需要的模板後，在題目函式外呼叫對應的巨集。三個參數依序是元素型態、容器型態名稱、函式前綴。同一份模板可以用不同的名稱和前綴產生多組操作。
+貼上需要的模板後，在題目函式外呼叫對應的巨集。三個參數依序是元素型態、容器型態名稱、函式前綴。同一份模板可以用不同的名稱和前綴產生多組操作。容器型態一律寫成 `struct Name`，例如 `struct PointStack`。
 
 | 模板 | 自訂型態範例 | 內建型態與前綴 |
 | --- | --- | --- |
-| [Stack](stack.c) | `STACK_DEFINE(Point, PointStack, point_stack)` | `IntStack`、`stack_*` |
-| [Vector](vector.c) | `VECTOR_DEFINE(Point, PointVector, point_vector)` | `IntVector`、`vector_*` |
-| [Deque](deque.c) | `DEQUE_DEFINE(Point, PointDeque, point_deque)` | `IntDeque`、`deque_*` |
+| [Stack](stack.c) | `STACK_DEFINE(struct Point, PointStack, point_stack)` | `struct IntStack`、`stack_*` |
+| [Vector](vector.c) | `VECTOR_DEFINE(struct Point, PointVector, point_vector)` | `struct IntVector`、`vector_*` |
+| [Deque](deque.c) | `DEQUE_DEFINE(struct Point, PointDeque, point_deque)` | `struct IntDeque`、`deque_*` |
 
-以下以 Stack 為例。Vector 可用 `PointVector v = point_vector_init();` 初始化，並用 `point_vector_destroy(&v)` 釋放。Deque 由呼叫端提供緩衝區，例如 `Point buffer[2];` 搭配 `PointDeque d = point_deque_init(buffer, 2);`。
+以下以 Stack 為例。Vector 可用 `struct PointVector v = point_vector_init();` 初始化，並用 `point_vector_destroy(&v)` 釋放。Deque 由呼叫端提供緩衝區，例如 `struct Point buffer[2];` 搭配 `struct PointDeque d = point_deque_init(buffer, 2);`。
 
 ```c
-typedef struct {
+struct Point {
     int row;
     int col;
-} Point;
+};
 
-STACK_DEFINE(Point, PointStack, point_stack)
+STACK_DEFINE(struct Point, PointStack, point_stack)
 
 void example(void) {
-    PointStack *stack = point_stack_init(2);
+    struct PointStack *stack = point_stack_init(2);
     if (!stack)
         return;
 
-    point_stack_push(stack, (Point){.row = 1, .col = 2});
-    Point point;
+    point_stack_push(stack, (struct Point){.row = 1, .col = 2});
+    struct Point point;
     if (point_stack_pop(stack, &point)) {
         /* point.row == 1，point.col == 2 */
     }
@@ -78,10 +78,12 @@ void example(void) {
 }
 ```
 
+如果要讓自訂型態沿用 `stack_*` 前綴，在貼上的模板前加上 `#define STACK_NO_DEFAULT`，再於模板後寫 `STACK_DEFINE(char, stack, stack)`。此時 `stack_init` 回傳 `struct stack *`。Vector 和 Deque 可分別用 `VECTOR_NO_DEFAULT`、`DEQUE_NO_DEFAULT` 停用內建整數版本。
+
 ## 容量、索引與記憶體
 
-- 動態陣列以 `IntVector vector = vector_init();` 初始化。它會自行擴容，用完呼叫 `vector_destroy`。若題目要求回傳動態陣列，可填寫 `*returnSize` 後將 `vector.data` 交給題目呼叫端，成功回傳路徑需保留該記憶體。
-- `stack_init(capacity)` 配置堆疊與固定容量的緩衝區，成功時回傳 `IntStack *`，失敗時回傳 `NULL`。用完後呼叫 `stack_free(stack)` 釋放兩者。
+- 動態陣列以 `struct IntVector vector = vector_init();` 初始化。它會自行擴容，用完呼叫 `vector_destroy`。若題目要求回傳動態陣列，可填寫 `*returnSize` 後將 `vector.data` 交給題目呼叫端，成功回傳路徑需保留該記憶體。
+- `stack_init(capacity)` 配置堆疊與固定容量的緩衝區，成功時回傳 `struct IntStack *`，失敗時回傳 `NULL`。用完後呼叫 `stack_free(stack)` 釋放兩者。
 - Deque、Heap 等借用呼叫端提供的緩衝區。請依題目上限配置陣列並讓它存活到最後一次操作，大型陣列可用 `malloc` 配置並在用完後由呼叫端 `free`。Heap 的緩衝區型別為 `long long`，可先放入資料，再用 `heap_build` 原地建堆。對於 `pop`、`top`、`get` 等回傳 `bool` 的操作，傳入有效的輸出指標，並在成功後讀取結果。
 - 單向串列的反轉與合併會改接原節點，合併的兩串列應各自有序且互不相交。偶數長度的 `list_middle` 回傳後半段的第一個節點。雙向串列以 `dlist_init` 初始化哨兵，`sentinel.next == &sentinel` 表示空串列。插入前，節點應已脫離任何串列。樹的遞迴走訪會使用 O(h) 呼叫堆疊。
 - 雜湊表可用 `HashEntry buffer[capacity]` 搭配 `hash_map_init`，或用動態配置的緩衝區。容量可先取預計不同 key 數的兩倍以上。刪除會留下供插入重用的標記，大量刪除後查找可能變慢。當作 Set 時，所有 value 存 `1` 即可。
