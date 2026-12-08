@@ -47,9 +47,9 @@ if (deque_pop_front(&queue, &value)) {
 
 ## 數值運算巨集
 
-將 [math_macros.c](math_macros.c) 貼在題目函式前，即可在函式內使用 `abs(x)`、`min(a, b)`、`max(a, b)` 和 `sum(array, count)`。巨集透過 `__typeof__` 推導暫存變數的型態，並以 GNU Statement Expression `({ ... })` 傳回運算結果。每個參數只求值一次。
+將 [math_macros.c](math_macros.c) 貼在題目函式前，即可在函式內使用 `abs(x)`、`min(a, b)`、`max(a, b)` 和 `sum(array, count)`。巨集透過 `__auto_type` 與 `__typeof__` 推導暫存變數的型態，並以 GNU Statement Expression `({ ... })` 傳回運算結果。每個參數只求值一次。
 
-`abs`、`min` 和 `max` 適用於標準 C 整數型態。`abs` 用符號位元建立遮罩，`min` 和 `max` 用無號減法的借位建立遮罩。三者都以位元操作選值。傳入 `abs` 的值須能以結果型態表示其絕對值，例如 `abs(INT_MIN)` 的數學結果會超出 `int` 的範圍。
+`abs`、`min` 和 `max` 適用於標準 C 整數型態。三者都用比較結果建立遮罩，以位元操作選值，不使用分支。傳入 `abs` 的值須能以結果型態表示其絕對值，例如 `abs(INT_MIN)` 的數學結果會超出 `int` 的範圍。
 
 `sum(array, count)` 可接收陣列或指向第一個元素的指標。`count` 須介於 0 和可讀取的元素數之間，為 0 時回傳 0。
 
@@ -59,6 +59,19 @@ long long total = sum(values, sizeof(values) / sizeof(values[0]));
 ```
 
 結果型態遵循 C 的整數提升與算術轉換。`sum` 的累加型態以元素型態推導，例如 `short` 元素會以 `int` 累加，`long long` 元素會以 `long long` 累加。請確認運算結果在該型態的範圍內，包括 `sum` 的每一步累加結果。
+
+## 位元操作巨集
+
+`BIT(bit)` 回傳單一位元的遮罩。`GENMASK(high, low)` 回傳從 `low` 到 `high` 的連續位元遮罩，包含兩端。兩者都回傳 `unsigned long`，索引從 0 開始，須小於 `unsigned long` 的位元數，且 `low <= high`。
+
+`set_bit(value, bit)`、`clear_bit(value, bit)` 和 `toggle_bit(value, bit)` 會原地更新可修改的無號整數，並回傳更新後的值。`bit` 須介於 0 與該整數型態的最高有效位元索引之間。
+
+```c
+unsigned flags = GENMASK(5, 3);  /* 0x38 */
+set_bit(flags, 0);              /* 0x39 */
+clear_bit(flags, 3);            /* 0x31 */
+toggle_bit(flags, 4);           /* 0x21 */
+```
 
 ## 指定元素型態
 
