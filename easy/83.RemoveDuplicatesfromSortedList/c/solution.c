@@ -6,15 +6,29 @@
  * };
  */
 
-
-struct ListNode* deleteDuplicates(struct ListNode* head){
-    if (!head) return head;
-    struct ListNode *current = head;
-    while(current->next){
-        if (current->val == current->next->val){
-            current->next = current->next->next;
-        }
-        else current = current->next;
+void free_node(struct ListNode** Node) {
+    struct ListNode* temp;
+    for (; *Node; Node = &(*Node)->next) {
+        temp = *Node;
+        free(*Node);
     }
+}
+void removeDuplicates(struct ListNode** head) {
+    if (!*head || !(*head)->next)
+        return;
+
+    struct ListNode **start = head, *end = (*head)->next, *temp;
+    for (end; end; end = end->next) {
+        if ((*start)->val == end->val) 
+            {temp = *start;
+            free(*start);
+            *start = end;}
+         else
+            start = &(*start)->next;
+    }
+    return;
+}
+struct ListNode* deleteDuplicates(struct ListNode* head) {
+    removeDuplicates(&head);
     return head;
 }

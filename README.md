@@ -195,6 +195,7 @@
 | 384 | Medium | [Shuffle an Array](medium/384.ShuffleanArray) | [python3](medium/384.ShuffleanArray/python3/solution.py) |
 | 387 | Easy | [First Unique Character in a String](easy/387.FirstUniqueCharacterinaString) | [python3](easy/387.FirstUniqueCharacterinaString/python3/solution.py) |
 | 392 | Easy | [Is Subsequence](easy/392.IsSubsequence) | [c](easy/392.IsSubsequence/c/solution.c), [python3](easy/392.IsSubsequence/python3/solution.py) |
+| 394 | Medium | [Decode String](medium/394.DecodeString) | [python3](medium/394.DecodeString/python3/solution.py) |
 | 398 | Medium | [Random Pick Index](medium/398.RandomPickIndex) | [python3](medium/398.RandomPickIndex/python3/solution.py) |
 | 402 | Medium | [Remove K Digits](medium/402.RemoveKDigits) | [python3](medium/402.RemoveKDigits/python3/solution.py) |
 | 405 | Easy | [Convert a Number to Hexadecimal](easy/405.ConvertaNumbertoHexadecimal) | [python3](easy/405.ConvertaNumbertoHexadecimal/python3/solution.py) |
@@ -408,6 +409,7 @@
 | 2043 | Medium | [Simple Bank System](medium/2043.SimpleBankSystem) | [c](medium/2043.SimpleBankSystem/c/solution.c) |
 | 2058 | Medium | [Find the Minimum and Maximum Number of Nodes Between Critical Points](medium/2058.FindtheMinimumandMaximumNumberofNodesBetweenCriticalPoints) | [python3](medium/2058.FindtheMinimumandMaximumNumberofNodesBetweenCriticalPoints/python3/solution.py) |
 | 2073 | Easy | [Time Needed to Buy Tickets](easy/2073.TimeNeededtoBuyTickets) | [python3](easy/2073.TimeNeededtoBuyTickets/python3/solution.py) |
+| 2086 | Medium | [Minimum Number of Food Buckets to Feed the Hamsters](medium/2086.MinimumNumberofFoodBucketstoFeedtheHamsters) | [c](medium/2086.MinimumNumberofFoodBucketstoFeedtheHamsters/c/solution.c) |
 | 2094 | Easy | [Finding 3-Digit Even Numbers](easy/2094.Finding3DigitEvenNumbers) | [python3](easy/2094.Finding3DigitEvenNumbers/python3/solution.py) |
 | 2095 | Medium | [Delete the Middle Node of a Linked List](medium/2095.DeletetheMiddleNodeofaLinkedList) | [c](medium/2095.DeletetheMiddleNodeofaLinkedList/c/solution.c), [cpp](medium/2095.DeletetheMiddleNodeofaLinkedList/cpp/solution.cpp), [golang](medium/2095.DeletetheMiddleNodeofaLinkedList/golang/solution.go), [python3](medium/2095.DeletetheMiddleNodeofaLinkedList/python3/solution.py) |
 | 2096 | Medium | [Step-By-Step Directions From a Binary Tree Node to Another](medium/2096.StepByStepDirectionsFromaBinaryTreeNodetoAnother) | [cpp](medium/2096.StepByStepDirectionsFromaBinaryTreeNodetoAnother/cpp/solution.cpp), [python3](medium/2096.StepByStepDirectionsFromaBinaryTreeNodetoAnother/python3/solution.py) |
@@ -433,6 +435,7 @@
 | 2236 | Easy | [Root Equals Sum of Children](easy/2236.RootEqualsSumofChildren) | [python3](easy/2236.RootEqualsSumofChildren/python3/solution.py) |
 | 2243 | Easy | [Calculate Digit Sum of a String](easy/2243.CalculateDigitSumofaString) | [c](easy/2243.CalculateDigitSumofaString/c/solution.c) |
 | 2244 | Medium | [Minimum Rounds to Complete All Tasks](medium/2244.MinimumRoundstoCompleteAllTasks) | [python3](medium/2244.MinimumRoundstoCompleteAllTasks/python3/solution.py) |
+| 2256 | Medium | [Minimum Average Difference](medium/2256.MinimumAverageDifference) | [c](medium/2256.MinimumAverageDifference/c/solution.c), [python3](medium/2256.MinimumAverageDifference/python3/solution.py) |
 | 2259 | Easy | [Remove Digit From Number to Maximize Result](easy/2259.RemoveDigitFromNumbertoMaximizeResult) | [python3](easy/2259.RemoveDigitFromNumbertoMaximizeResult/python3/solution.py) |
 | 2260 | Medium | [Minimum Consecutive Cards to Pick Up](medium/2260.MinimumConsecutiveCardstoPickUp) | [python3](medium/2260.MinimumConsecutiveCardstoPickUp/python3/solution.py) |
 | 2264 | Easy | [Largest 3-Same-Digit Number in String](easy/2264.Largest3SameDigitNumberinString) | [python3](easy/2264.Largest3SameDigitNumberinString/python3/solution.py) |

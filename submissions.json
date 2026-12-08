@@ -1,11 +1,88 @@
 {
   "username": "c8763yee",
-  "totalSubmissions": 3099,
-  "acceptedSubmissions": 1726,
-  "problems": 535,
-  "problemLanguages": 677,
+  "totalSubmissions": 3127,
+  "acceptedSubmissions": 1746,
+  "problems": 538,
+  "problemLanguages": 681,
   "unavailable": [],
   "submissions": [
+    {
+      "id": "2212029462",
+      "questionId": "2256",
+      "title": "Minimum Average Difference",
+      "titleSlug": "minimum-average-difference",
+      "difficulty": "Medium",
+      "language": "c",
+      "timestamp": 1796708165,
+      "path": "medium/2256.MinimumAverageDifference/c/solution.c",
+      "sha256": "c276c060e6934d0a62cbcc13a701a51177dd53a9c994f362045db8c261aeabac"
+    },
+    {
+      "id": "2212011093",
+      "questionId": "2256",
+      "title": "Minimum Average Difference",
+      "titleSlug": "minimum-average-difference",
+      "difficulty": "Medium",
+      "language": "python3",
+      "timestamp": 1796706801,
+      "path": "medium/2256.MinimumAverageDifference/python3/solution.py",
+      "sha256": "5aae852e02079d965aaeb91d336a1503c8d0df6e82d56fa57f7d69206b488ba7"
+    },
+    {
+      "id": "2211392756",
+      "questionId": "3174",
+      "title": "Clear Digits",
+      "titleSlug": "clear-digits",
+      "difficulty": "Easy",
+      "language": "c",
+      "timestamp": 1796637038,
+      "path": "easy/3174.ClearDigits/c/solution.c",
+      "sha256": "40d0523bdd2a92ae075273bf6ab3acd791b7a477c75b48ad06df5a5c2f53aebe"
+    },
+    {
+      "id": "2211334757",
+      "questionId": "394",
+      "title": "Decode String",
+      "titleSlug": "decode-string",
+      "difficulty": "Medium",
+      "language": "python3",
+      "timestamp": 1796632119,
+      "path": "medium/394.DecodeString/python3/solution.py",
+      "sha256": "ef8631d5ce534a0dc1a3b2a32fe238928a19768977fa0363e2d58010e9d571a8"
+    },
+    {
+      "id": "2211314869",
+      "questionId": "82",
+      "title": "Remove Duplicates from Sorted List II",
+      "titleSlug": "remove-duplicates-from-sorted-list-ii",
+      "difficulty": "Medium",
+      "language": "c",
+      "timestamp": 1796630154,
+      "path": "medium/82.RemoveDuplicatesfromSortedListII/c/solution.c",
+      "sha256": "f9289b7c8fd101b1f9a6e0ec15dbb33da8bbc2d8036ef31581cd745da57d7f57"
+    },
+    {
+      "id": "2211296224",
+      "questionId": "83",
+      "title": "Remove Duplicates from Sorted List",
+      "titleSlug": "remove-duplicates-from-sorted-list",
+      "difficulty": "Easy",
+      "language": "c",
+      "timestamp": 1796628219,
+      "path": "easy/83.RemoveDuplicatesfromSortedList/c/solution.c",
+      "sha256": "27f5892078914f976c5ecb5e77a73751df97e2f75c6a6044c31aad74c485205d"
+    },
+    {
+      "id": "2211109279",
+      "questionId": "2086",
+      "title": "Minimum Number of Food Buckets to Feed the Hamsters",
+      "titleSlug": "minimum-number-of-food-buckets-to-feed-the-hamsters",
+      "difficulty": "Medium",
+      "language": "c",
+      "timestamp": 1796607482,
+      "path": "medium/2086.MinimumNumberofFoodBucketstoFeedtheHamsters/c/solution.c",
+      "sha256": "a701e716e4e678cd610e2e7252240c32b4869ba75052b37501e95cbc672ca0b6"
+    },
     {
       "id": "2210410048",
       "questionId": "4134",
@@ -1217,17 +1294,6 @@
       "sha256": "c88133ff39fdf2bec3b14004e03431bbe473923774587ba1b9022cd7c3328815"
     },
     {
-      "id": "1766803300",
-      "questionId": "82",
-      "title": "Remove Duplicates from Sorted List II",
-      "titleSlug": "remove-duplicates-from-sorted-list-ii",
-      "difficulty": "Medium",
-      "language": "c",
-      "timestamp": 1757569424,
-      "path": "medium/82.RemoveDuplicatesfromSortedListII/c/solution.c",
-      "sha256": "9320caff928ac9dc1a1cd39ae5ce351a61adb9586ef85ab1ee22440bdf9eb787"
-    },
-    {
       "id": "1766760853",
       "questionId": "2785",
       "title": "Sort Vowels in a String",
@@ -1534,17 +1600,6 @@
       "timestamp": 1739347846,
       "path": "medium/2342.MaxSumofaPairWithEqualSumofDigits/c/solution.c",
       "sha256": "a5999f9b1df368c0b3a81e2d74350f75c3274eb1d868621f3cfbd6660efb8999"
-    },
-    {
-      "id": "1537792213",
-      "questionId": "3174",
-      "title": "Clear Digits",
-      "titleSlug": "clear-digits",
-      "difficulty": "Easy",
-      "language": "c",
-      "timestamp": 1739169855,
-      "path": "easy/3174.ClearDigits/c/solution.c",
-      "sha256": "5215da4c20796534ff7c846b912f1d684a8015aeafd26175726e76560120d51a"
     },
     {
       "id": "1516642287",
@@ -7375,17 +7430,6 @@
       "timestamp": 1652151617,
       "path": "easy/9.PalindromeNumber/c/solution.c",
       "sha256": "e4a49ea86ad8d1d217eaccbde6153cbc226b1aece0775aab371ea2b693b6661b"
-    },
-    {
-      "id": "696496889",
-      "questionId": "83",
-      "title": "Remove Duplicates from Sorted List",
-      "titleSlug": "remove-duplicates-from-sorted-list",
-      "difficulty": "Easy",
-      "language": "c",
-      "timestamp": 1652150673,
-      "path": "easy/83.RemoveDuplicatesfromSortedList/c/solution.c",
-      "sha256": "282d8fa9cfbc389b3950bf65e9ef4e000cadac2bd48d20030b61f2a29db74ebd"
     },
     {
       "id": "670933966",
