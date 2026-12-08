@@ -17,6 +17,7 @@
 | [字典樹 Trie](trie.c) | 支援小寫英文字母，插入、完整單字與前綴查找皆為 O(L)，其中 L 為字串長度 | 208 Implement Trie |
 | [樹狀陣列 Fenwick Tree](fenwick_tree.c) | 單點加值、前綴和、區間和均為 O(log n) | 307 Range Sum Query - Mutable、315 Count of Smaller Numbers After Self |
 | [線段樹 Segment Tree](segment_tree.c) | 建樹 O(n)，單點賦值、區間和均為 O(log n) | 307 Range Sum Query - Mutable |
+| [數值運算巨集](math_macros.c) | `abs`、`min`、`max` 是 O(1)，`sum` 加總 n 個元素是 O(n) | 1672 Richest Customer Wealth、[3516 找出最近的人](../../easy/3516.FindClosestPerson/c/solution.c) |
 
 ## 貼到題目裡
 
@@ -43,6 +44,21 @@ if (deque_pop_front(&queue, &value)) {
     /* value == 10 */
 }
 ```
+
+## 數值運算巨集
+
+將 [math_macros.c](math_macros.c) 貼在題目函式前，即可在函式內使用 `abs(x)`、`min(a, b)`、`max(a, b)` 和 `sum(array, count)`。巨集透過 `__typeof__` 推導暫存變數的型態，並以 GNU Statement Expression `({ ... })` 傳回運算結果。每個參數只求值一次。
+
+`abs`、`min` 和 `max` 適用於標準 C 整數型態。`abs` 用符號位元建立遮罩，`min` 和 `max` 用無號減法的借位建立遮罩。三者都以位元操作選值。傳入 `abs` 的值須能以結果型態表示其絕對值，例如 `abs(INT_MIN)` 的數學結果會超出 `int` 的範圍。
+
+`sum(array, count)` 可接收陣列或指向第一個元素的指標。`count` 須介於 0 和可讀取的元素數之間，為 0 時回傳 0。
+
+```c
+const long long values[] = {1, 2, 3};
+long long total = sum(values, sizeof(values) / sizeof(values[0]));
+```
+
+結果型態遵循 C 的整數提升與算術轉換。`sum` 的累加型態以元素型態推導，例如 `short` 元素會以 `int` 累加，`long long` 元素會以 `long long` 累加。請確認運算結果在該型態的範圍內，包括 `sum` 的每一步累加結果。
 
 ## 指定元素型態
 
