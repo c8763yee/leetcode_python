@@ -1,12 +1,30 @@
 #include <stddef.h>
+#include <stdint.h>
+#include <stdlib.h>
 
 typedef struct {
     long long *data;
     size_t size;
 } SegmentTree;
 
-/* buffer has 2 * n elements. values has n elements. */
-SegmentTree segment_tree_build(long long *buffer, const int *values, size_t n) {
+/* values has n elements and is read only during construction. */
+SegmentTree *segment_tree_build(const int *values, size_t n) {
+    if (n > SIZE_MAX / sizeof(long long) / 2)
+        return NULL;
+
+    SegmentTree *tree = malloc(sizeof(*tree));
+    if (!tree)
+        return NULL;
+
+    *tree = (SegmentTree){.size = n};
+    if (n == 0)
+        return tree;
+
+    long long *buffer = malloc(2 * n * sizeof(*buffer));
+    if (!buffer) {
+        free(tree);
+        return NULL;
+    }
     for (size_t i = 0; i < n; i++)
         buffer[n + i] = values[i];
 
@@ -14,7 +32,15 @@ SegmentTree segment_tree_build(long long *buffer, const int *values, size_t n) {
         i--;
         buffer[i] = buffer[i * 2] + buffer[i * 2 + 1];
     }
-    return (SegmentTree){.data = buffer, .size = n};
+    tree->data = buffer;
+    return tree;
+}
+
+void segment_tree_free(SegmentTree *tree) {
+    if (tree) {
+        free(tree->data);
+        free(tree);
+    }
 }
 
 /* Set one element. Requires index < tree->size. */

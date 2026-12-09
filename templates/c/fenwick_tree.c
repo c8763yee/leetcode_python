@@ -1,15 +1,37 @@
 #include <stddef.h>
+#include <stdint.h>
+#include <stdlib.h>
 
 typedef struct {
     long long *data;
     size_t size;
 } FenwickTree;
 
-/* buffer has n + 1 elements. Public indices are zero-based. */
-FenwickTree fenwick_init(long long *buffer, size_t n) {
+/* Public indices are zero-based. */
+FenwickTree *fenwick_init(size_t n) {
+    if (n >= SIZE_MAX / sizeof(long long))
+        return NULL;
+
+    FenwickTree *tree = malloc(sizeof(*tree));
+    if (!tree)
+        return NULL;
+
+    tree->data = malloc((n + 1) * sizeof(*tree->data));
+    if (!tree->data) {
+        free(tree);
+        return NULL;
+    }
+    tree->size = n;
     for (size_t i = 0; i <= n; i++)
-        buffer[i] = 0;
-    return (FenwickTree){.data = buffer, .size = n};
+        tree->data[i] = 0;
+    return tree;
+}
+
+void fenwick_free(FenwickTree *tree) {
+    if (tree) {
+        free(tree->data);
+        free(tree);
+    }
 }
 
 static size_t fenwick_lowbit(size_t i) {

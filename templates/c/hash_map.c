@@ -1,6 +1,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <stdlib.h>
 
 typedef enum {
     HASH_EMPTY,
@@ -19,10 +20,33 @@ typedef struct {
     size_t capacity;
 } IntHashMap;
 
-IntHashMap hash_map_init(HashEntry *buffer, size_t capacity) {
+IntHashMap *hash_map_init(size_t capacity) {
+    if (capacity > SIZE_MAX / sizeof(HashEntry))
+        return NULL;
+
+    IntHashMap *map = malloc(sizeof(*map));
+    if (!map)
+        return NULL;
+
+    *map = (IntHashMap){.capacity = capacity};
+    if (capacity == 0)
+        return map;
+
+    map->entries = malloc(capacity * sizeof(*map->entries));
+    if (!map->entries) {
+        free(map);
+        return NULL;
+    }
     for (size_t i = 0; i < capacity; i++)
-        buffer[i].state = HASH_EMPTY;
-    return (IntHashMap){.entries = buffer, .capacity = capacity};
+        map->entries[i].state = HASH_EMPTY;
+    return map;
+}
+
+void hash_map_free(IntHashMap *map) {
+    if (map) {
+        free(map->entries);
+        free(map);
+    }
 }
 
 /* Return the matching entry, or the first slot available for insertion. */

@@ -1,5 +1,7 @@
 #include <stdbool.h>
 #include <stddef.h>
+#include <stdint.h>
+#include <stdlib.h>
 
 typedef struct {
     size_t *parent;
@@ -7,12 +9,41 @@ typedef struct {
     size_t components;
 } Dsu;
 
-Dsu dsu_init(size_t *parent, size_t *size, size_t n) {
-    for (size_t i = 0; i < n; i++) {
-        parent[i] = i;
-        size[i] = 1;
+void dsu_free(Dsu *dsu) {
+    if (dsu) {
+        free(dsu->parent);
+        free(dsu->size);
+        free(dsu);
     }
-    return (Dsu){.parent = parent, .size = size, .components = n};
+}
+
+Dsu *dsu_init(size_t n) {
+    if (n > SIZE_MAX / sizeof(size_t))
+        return NULL;
+
+    Dsu *dsu = malloc(sizeof(*dsu));
+    if (!dsu)
+        return NULL;
+
+    *dsu = (Dsu){.components = n};
+    if (n == 0)
+        return dsu;
+
+    dsu->parent = malloc(n * sizeof(*dsu->parent));
+    if (!dsu->parent) {
+        dsu_free(dsu);
+        return NULL;
+    }
+    dsu->size = malloc(n * sizeof(*dsu->size));
+    if (!dsu->size) {
+        dsu_free(dsu);
+        return NULL;
+    }
+    for (size_t i = 0; i < n; i++) {
+        dsu->parent[i] = i;
+        dsu->size[i] = 1;
+    }
+    return dsu;
 }
 
 size_t dsu_find(Dsu *dsu, size_t node) {

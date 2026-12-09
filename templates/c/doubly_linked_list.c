@@ -1,12 +1,18 @@
+#include <stdlib.h>
+
 typedef struct DListNode {
     int value;
     struct DListNode *prev;
     struct DListNode *next;
 } DListNode;
 
-void dlist_init(DListNode *sentinel) {
-    sentinel->prev = sentinel;
-    sentinel->next = sentinel;
+DListNode *dlist_init(void) {
+    DListNode *sentinel = malloc(sizeof(*sentinel));
+    if (!sentinel)
+        return NULL;
+
+    *sentinel = (DListNode){.prev = sentinel, .next = sentinel};
+    return sentinel;
 }
 
 void dlist_insert_after(DListNode *position, DListNode *node) {

@@ -1,4 +1,6 @@
 #include <stdbool.h>
+#include <stdint.h>
+#include <stdlib.h>
 
 typedef struct {
     int to;
@@ -14,16 +16,45 @@ typedef struct {
     int edge_count;
 } Graph;
 
-Graph graph_init(int *head, int vertex_count, GraphEdge *edges, int edge_capacity) {
-    for (int i = 0; i < vertex_count; i++)
-        head[i] = -1;
+void graph_free(Graph *graph) {
+    if (graph) {
+        free(graph->head);
+        free(graph->edges);
+        free(graph);
+    }
+}
 
-    return (Graph){
-        .head = head,
-        .edges = edges,
+Graph *graph_init(int vertex_count, int edge_capacity) {
+    if (vertex_count < 0 || edge_capacity < 0 ||
+        (uintmax_t)vertex_count > SIZE_MAX / sizeof(int) ||
+        (uintmax_t)edge_capacity > SIZE_MAX / sizeof(GraphEdge))
+        return NULL;
+
+    Graph *graph = malloc(sizeof(*graph));
+    if (!graph)
+        return NULL;
+
+    *graph = (Graph){
         .vertex_count = vertex_count,
         .edge_capacity = edge_capacity,
     };
+    if (vertex_count > 0) {
+        graph->head = malloc((size_t)vertex_count * sizeof(*graph->head));
+        if (!graph->head) {
+            graph_free(graph);
+            return NULL;
+        }
+        for (int i = 0; i < vertex_count; i++)
+            graph->head[i] = -1;
+    }
+    if (edge_capacity > 0) {
+        graph->edges = malloc((size_t)edge_capacity * sizeof(*graph->edges));
+        if (!graph->edges) {
+            graph_free(graph);
+            return NULL;
+        }
+    }
+    return graph;
 }
 
 static void graph_append_edge(Graph *graph, int from, int to, int weight) {
@@ -51,10 +82,21 @@ bool graph_add_edge(Graph *graph, int from, int to, int weight, bool directed) {
     return true;
 }
 
-/* Both buffers have vertex_count elements. Distance counts edges. */
-bool graph_bfs(const Graph *graph, int start, int *distance, int *queue) {
+/* Distance counts edges. The caller frees the returned array. */
+int *graph_bfs(const Graph *graph, int start) {
     if (start < 0 || start >= graph->vertex_count)
-        return false;
+        return NULL;
+
+    size_t bytes = (size_t)graph->vertex_count * sizeof(int);
+    int *distance = malloc(bytes);
+    if (!distance)
+        return NULL;
+
+    int *queue = malloc(bytes);
+    if (!queue) {
+        free(distance);
+        return NULL;
+    }
 
     for (int i = 0; i < graph->vertex_count; i++)
         distance[i] = -1;
@@ -76,5 +118,6 @@ bool graph_bfs(const Graph *graph, int start, int *distance, int *queue) {
             queue[back++] = to;
         }
     }
-    return true;
+    free(queue);
+    return distance;
 }

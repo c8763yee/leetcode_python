@@ -34,14 +34,19 @@ struct ListNode *reverseList(struct ListNode *head) {
 同一份 [deque.c](deque.c) 也可當作 FIFO 佇列。BFS 從尾端加入、從前端取出。做單調佇列時可改存陣列索引，從前端移除過期索引，從尾端維護單調性。
 
 ```c
-int buffer[3];
-struct IntDeque queue = IntDeque_init(buffer, sizeof(buffer) / sizeof(buffer[0]));
-IntDeque_push_back(&queue, 10);
-IntDeque_push_back(&queue, 20);
+void queue_example(void) {
+    struct IntDeque *queue = IntDeque_init(3);
+    if (!queue)
+        return;
 
-int value;
-if (IntDeque_pop_front(&queue, &value)) {
-    /* value == 10 */
+    IntDeque_push_back(queue, 10);
+    IntDeque_push_back(queue, 20);
+
+    int value;
+    if (IntDeque_pop_front(queue, &value)) {
+        /* value == 10 */
+    }
+    IntDeque_free(queue);
 }
 ```
 
@@ -83,7 +88,7 @@ toggle_bit(flags, 4);           /* 0x21 */
 | [Vector](vector.c) | `VECTOR_DEFINE(struct Point, PointVector)` | `struct IntVector`、`IntVector_*` |
 | [Deque](deque.c) | `DEQUE_DEFINE(struct Point, PointDeque)` | `struct IntDeque`、`IntDeque_*` |
 
-以下以 Stack 為例。Vector 可用 `struct PointVector v = PointVector_init();` 初始化，並用 `PointVector_destroy(&v)` 釋放。Deque 由呼叫端提供緩衝區，例如 `struct Point buffer[2];` 搭配 `struct PointDeque d = PointDeque_init(buffer, 2);`。
+以下以 Stack 為例。Vector 可用 `struct PointVector *v = PointVector_init();` 建立，並用 `PointVector_destroy(v)` 釋放。Deque 可用 `struct PointDeque *d = PointDeque_init(2);` 建立，用完呼叫 `PointDeque_free(d)`。
 
 ```c
 struct Point {
@@ -111,11 +116,23 @@ void example(void) {
 
 ## 容量、索引與記憶體
 
-- 動態陣列以 `struct IntVector vector = IntVector_init();` 初始化。它會自行擴容，用完呼叫 `IntVector_destroy`。若題目要求回傳動態陣列，可填寫 `*returnSize` 後將 `vector.data` 交給題目呼叫端，成功回傳路徑需保留該記憶體。
-- `IntStack_init(capacity)` 配置堆疊與固定容量的緩衝區，成功時回傳 `struct IntStack *`，失敗時回傳 `NULL`。用完後呼叫 `IntStack_free(stack)` 釋放兩者。
-- Deque、Heap 等借用呼叫端提供的緩衝區。請依題目上限配置陣列並讓它存活到最後一次操作，大型陣列可用 `malloc` 配置並在用完後由呼叫端 `free`。Heap 的緩衝區型別為 `long long`，可先放入資料，再用 `heap_build` 原地建堆。對於 `pop`、`top`、`get` 等回傳 `bool` 的操作，傳入有效的輸出指標，並在成功後讀取結果。
-- 單向串列的反轉與合併會改接原節點，合併的兩串列應各自有序且互不相交。偶數長度的 `list_middle` 回傳後半段的第一個節點。雙向串列以 `dlist_init` 初始化哨兵，`sentinel.next == &sentinel` 表示空串列。插入前，節點應已脫離任何串列。樹的遞迴走訪會使用 O(h) 呼叫堆疊。
-- 雜湊表可用 `HashEntry buffer[capacity]` 搭配 `hash_map_init`，或用動態配置的緩衝區。容量可先取預計不同 key 數的兩倍以上。刪除會留下供插入重用的標記，大量刪除後查找可能變慢。當作 Set 時，所有 value 存 `1` 即可。
-- 圖與並查集的頂點從 `0` 開始編號。圖需要 `vertex_count` 個 head 欄位，每條有向邊使用一個 edge 欄位，每條無向邊使用兩個。BFS 的兩個工作陣列需各有 `vertex_count` 個元素，`distance[v] == -1` 代表不可達，其他值是最少邊數。並查集的 `parent` 與 `size` 需各有 n 個元素，`dsu_union` 回傳 `false` 代表兩個節點原本就在同一集合。
-- Trie 緩衝區至少要有一個節點給根。容量可按「1 加上所有待插入單字的長度總和」估算。插入時若字元超出 `a` 到 `z` 或容量不足，會回傳 `false`。
-- 樹狀陣列需 n + 1 個 `long long` 元素，線段樹需 2n 個。兩者皆使用零起始索引與半開區間 `[left, right)`，例如查索引 2 到 4 的總和時傳入 `(2, 5)`。線段樹可直接賦值，樹狀陣列要用新舊值的差量更新。請依題目上限確認差值及運算中的總和都在 `long long` 範圍內。
+各容器的 `*_init` 與 `segment_tree_build` 會各自配置容器及其內部儲存空間，並回傳指標。配置失敗會回傳 `NULL`，操作前應先檢查。用完請呼叫對應的釋放函式。
+
+| 模板 | 建立 | 釋放 |
+| --- | --- | --- |
+| Heap | `heap_init(capacity, min_heap)` | `heap_free(heap)` |
+| Hash Map | `hash_map_init(capacity)` | `hash_map_free(map)` |
+| Graph | `graph_init(vertex_count, edge_capacity)` | `graph_free(graph)` |
+| DSU | `dsu_init(n)` | `dsu_free(dsu)` |
+| Trie | `trie_init(capacity)` | `trie_free(trie)` |
+| Fenwick Tree | `fenwick_init(n)` | `fenwick_free(tree)` |
+| Segment Tree | `segment_tree_build(values, n)` | `segment_tree_free(tree)` |
+
+- 動態陣列以 `struct IntVector *vector = IntVector_init();` 建立。它會自行擴容，用完呼叫 `IntVector_destroy(vector)` 釋放容器與緩衝區。若題目要求回傳緩衝區，可先將 `vector->size` 存入 `*returnSize`，保存 `vector->data`，並將 `vector->data` 設為 `NULL`，再呼叫 `IntVector_destroy(vector)` 並回傳保存的指標。
+- `IntStack_init(capacity)` 和 `IntDeque_init(capacity)` 都會配置容器與固定容量的緩衝區，用完分別呼叫 `IntStack_free(stack)` 和 `IntDeque_free(deque)` 釋放兩者。
+- Heap 可用 `heap_push` 逐筆加入資料，或先填入 `heap->data` 的前 `count` 個元素，再用 `heap_build(heap, count)` 原地建堆。對於 `pop`、`top`、`get` 等回傳 `bool` 的操作，傳入有效的輸出指標，並在成功後讀取結果。
+- 單向串列的反轉與合併會改接原節點，合併的兩串列應各自有序且互不相交。偶數長度的 `list_middle` 回傳後半段的第一個節點。雙向串列以 `DListNode *sentinel = dlist_init();` 建立哨兵，`sentinel->next == sentinel` 表示空串列。插入前，節點應已脫離任何串列。用完先移除各節點，再呼叫 `free(sentinel)`。樹的遞迴走訪會使用 O(h) 呼叫堆疊。
+- 雜湊表容量可先取預計不同 key 數的兩倍以上。刪除會留下供插入重用的標記，大量刪除後查找可能變慢。當作 Set 時，所有 value 存 `1` 即可。
+- 圖與並查集的頂點從 `0` 開始編號。每條有向邊使用一個 edge 欄位，每條無向邊使用兩個。`graph_bfs(graph, start)` 回傳長度為 `vertex_count` 的距離陣列，用完以 `free` 釋放。`distance[v] == -1` 代表不可達，其他值是最少邊數。起點無效或配置失敗時回傳 `NULL`。`dsu_union` 回傳 `false` 代表兩個節點原本就在同一集合。
+- Trie 至少要有一個節點的容量給根。容量可按「1 加上所有待插入單字的長度總和」估算。插入時若字元超出 `a` 到 `z` 或容量不足，會回傳 `false`。
+- 線段樹建構時會讀取 `values` 的前 n 個元素，讀完後由呼叫端管理原陣列。線段樹與樹狀陣列皆使用零起始索引與半開區間 `[left, right)`，例如查索引 2 到 4 的總和時傳入 `(2, 5)`。線段樹可直接賦值，樹狀陣列要用新舊值的差量更新。請依題目上限確認差值及運算中的總和都在 `long long` 範圍內。

@@ -1,5 +1,7 @@
 #include <stdbool.h>
 #include <stddef.h>
+#include <stdint.h>
+#include <stdlib.h>
 
 #define DEQUE_DEFINE(Type, Name)                                                 \
     struct Name {                                                                \
@@ -9,8 +11,30 @@
         size_t head;                                                             \
     };                                                                           \
                                                                                  \
-    struct Name Name##_init(Type *buffer, size_t capacity) {                     \
-        return (struct Name){.data = buffer, .capacity = capacity};              \
+    struct Name *Name##_init(size_t capacity) {                                  \
+        if (capacity > SIZE_MAX / sizeof(Type))                                  \
+            return NULL;                                                         \
+                                                                                 \
+        struct Name *deque = malloc(sizeof(*deque));                             \
+        if (!deque)                                                              \
+            return NULL;                                                         \
+                                                                                 \
+        *deque = (struct Name){.capacity = capacity};                             \
+        if (capacity > 0) {                                                      \
+            deque->data = malloc(capacity * sizeof(*deque->data));               \
+            if (!deque->data) {                                                  \
+                free(deque);                                                     \
+                return NULL;                                                     \
+            }                                                                    \
+        }                                                                        \
+        return deque;                                                            \
+    }                                                                            \
+                                                                                 \
+    void Name##_free(struct Name *deque) {                                       \
+        if (deque) {                                                             \
+            free(deque->data);                                                   \
+            free(deque);                                                         \
+        }                                                                        \
     }                                                                            \
                                                                                  \
     static size_t Name##_index(const struct Name *deque, size_t offset) {        \

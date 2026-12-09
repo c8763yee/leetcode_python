@@ -9,8 +9,13 @@
         size_t capacity;                                                             \
     };                                                                               \
                                                                                      \
-    struct Name Name##_init(void) {                                                  \
-        return (struct Name){0};                                                     \
+    struct Name *Name##_init(void) {                                                 \
+        struct Name *vector = malloc(sizeof(*vector));                               \
+        if (!vector)                                                                 \
+            return NULL;                                                             \
+                                                                                     \
+        *vector = (struct Name){0};                                                   \
+        return vector;                                                               \
     }                                                                                \
                                                                                      \
     bool Name##_reserve(struct Name *vector, size_t capacity) {                      \
@@ -52,8 +57,10 @@
     }                                                                                \
                                                                                      \
     void Name##_destroy(struct Name *vector) {                                       \
-        free(vector->data);                                                          \
-        *vector = (struct Name){0};                                                  \
+        if (vector) {                                                                \
+            free(vector->data);                                                      \
+            free(vector);                                                            \
+        }                                                                            \
     }
 
 #ifndef VECTOR_NO_DEFAULT

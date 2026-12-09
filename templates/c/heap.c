@@ -1,5 +1,7 @@
 #include <stdbool.h>
 #include <stddef.h>
+#include <stdint.h>
+#include <stdlib.h>
 
 typedef struct {
     long long *data;
@@ -29,10 +31,33 @@ static void heap_sift_down(IntHeap *heap, size_t index) {
     heap->data[index] = value;
 }
 
-IntHeap heap_init(long long *buffer, size_t capacity, bool min_heap) {
-    return (IntHeap){.data = buffer, .capacity = capacity, .min_heap = min_heap};
+IntHeap *heap_init(size_t capacity, bool min_heap) {
+    if (capacity > SIZE_MAX / sizeof(long long))
+        return NULL;
+
+    IntHeap *heap = malloc(sizeof(*heap));
+    if (!heap)
+        return NULL;
+
+    *heap = (IntHeap){.capacity = capacity, .min_heap = min_heap};
+    if (capacity > 0) {
+        heap->data = malloc(capacity * sizeof(*heap->data));
+        if (!heap->data) {
+            free(heap);
+            return NULL;
+        }
+    }
+    return heap;
 }
 
+void heap_free(IntHeap *heap) {
+    if (heap) {
+        free(heap->data);
+        free(heap);
+    }
+}
+
+/* Build in place after filling the first count entries of heap->data. */
 bool heap_build(IntHeap *heap, size_t count) {
     if (count > heap->capacity)
         return false;

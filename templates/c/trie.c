@@ -1,5 +1,7 @@
 #include <stdbool.h>
 #include <stddef.h>
+#include <stdint.h>
+#include <stdlib.h>
 #include <string.h>
 
 typedef struct {
@@ -14,13 +16,32 @@ typedef struct {
 } Trie;
 
 /* Node 0 is the root. Child index 0 means no child. */
-Trie trie_init(TrieNode *buffer, size_t capacity) {
-    Trie trie = {.nodes = buffer, .capacity = capacity};
+Trie *trie_init(size_t capacity) {
+    if (capacity > SIZE_MAX / sizeof(TrieNode))
+        return NULL;
+
+    Trie *trie = malloc(sizeof(*trie));
+    if (!trie)
+        return NULL;
+
+    *trie = (Trie){.capacity = capacity};
     if (capacity > 0) {
-        buffer[0] = (TrieNode){0};
-        trie.size = 1;
+        trie->nodes = malloc(capacity * sizeof(*trie->nodes));
+        if (!trie->nodes) {
+            free(trie);
+            return NULL;
+        }
+        trie->nodes[0] = (TrieNode){0};
+        trie->size = 1;
     }
     return trie;
+}
+
+void trie_free(Trie *trie) {
+    if (trie) {
+        free(trie->nodes);
+        free(trie);
+    }
 }
 
 static bool trie_letter(char ch) {
