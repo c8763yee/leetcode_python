@@ -80,6 +80,7 @@
 | 86 | Medium | [Partition List](medium/86.PartitionList) | [c](medium/86.PartitionList/c/solution.c), [python3](medium/86.PartitionList/python3/solution.py) |
 | 88 | Easy | [Merge Sorted Array](easy/88.MergeSortedArray) | [c](easy/88.MergeSortedArray/c/solution.c), [python3](easy/88.MergeSortedArray/python3/solution.py) |
 | 89 | Medium | [Gray Code](medium/89.GrayCode) | [c](medium/89.GrayCode/c/solution.c), [golang](medium/89.GrayCode/golang/solution.go), [python3](medium/89.GrayCode/python3/solution.py) |
+| 90 | Medium | [Subsets II](medium/90.SubsetsII) | [python3](medium/90.SubsetsII/python3/solution.py) |
 | 91 | Medium | [Decode Ways](medium/91.DecodeWays) | [python3](medium/91.DecodeWays/python3/solution.py) |
 | 94 | Easy | [Binary Tree Inorder Traversal](easy/94.BinaryTreeInorderTraversal) | [python3](easy/94.BinaryTreeInorderTraversal/python3/solution.py) |
 | 96 | Medium | [Unique Binary Search Trees](medium/96.UniqueBinarySearchTrees) | [c](medium/96.UniqueBinarySearchTrees/c/solution.c) |
@@ -156,7 +157,7 @@
 | 232 | Easy | [Implement Queue using Stacks](easy/232.ImplementQueueUsingStacks) | [python3](easy/232.ImplementQueueUsingStacks/python3/solution.py) |
 | 234 | Easy | [Palindrome Linked List](easy/234.PalindromeLinkedList) | [python3](easy/234.PalindromeLinkedList/python3/solution.py) |
 | 235 | Medium | [Lowest Common Ancestor of a Binary Search Tree](medium/235.LowestCommonAncestorOfABinarySearchTree) | [python3](medium/235.LowestCommonAncestorOfABinarySearchTree/python3/solution.py) |
-| 236 | Medium | [Lowest Common Ancestor of a Binary Tree](medium/236.LowestCommonAncestorofaBinaryTree) | [cpp](medium/236.LowestCommonAncestorofaBinaryTree/cpp/solution.cpp) |
+| 236 | Medium | [Lowest Common Ancestor of a Binary Tree](medium/236.LowestCommonAncestorofaBinaryTree) | [c](medium/236.LowestCommonAncestorofaBinaryTree/c/solution.c), [cpp](medium/236.LowestCommonAncestorofaBinaryTree/cpp/solution.cpp) |
 | 237 | Medium | [Delete Node in a Linked List](medium/237.DeleteNodeinaLinkedList) | [c](medium/237.DeleteNodeinaLinkedList/c/solution.c), [python3](medium/237.DeleteNodeinaLinkedList/python3/solution.py) |
 | 238 | Medium | [Product of Array Except Self](medium/238.ProductofArrayExceptSelf) | [c](medium/238.ProductofArrayExceptSelf/c/solution.c), [python3](medium/238.ProductofArrayExceptSelf/python3/solution.py), [rust](medium/238.ProductofArrayExceptSelf/rust/solution.rs) |
 | 242 | Easy | [Valid Anagram](easy/242.ValidAnagram) | [python3](easy/242.ValidAnagram/python3/solution.py) |
@@ -202,6 +203,7 @@
 | 409 | Easy | [Longest Palindrome](easy/409.LongestPalindrome) | [python3](easy/409.LongestPalindrome/python3/solution.py) |
 | 414 | Easy | [Third Maximum Number](easy/414.ThirdMaximumNumber) | [python3](easy/414.ThirdMaximumNumber/python3/solution.py) |
 | 415 | Easy | [Add Strings](easy/415.AddStrings) | [python3](easy/415.AddStrings/python3/solution.py) |
+| 437 | Medium | [Path Sum III](medium/437.PathSumIII) | [c](medium/437.PathSumIII/c/solution.c) |
 | 442 | Medium | [Find All Duplicates in an Array](medium/442.FindAllDuplicatesinanArray) | [python3](medium/442.FindAllDuplicatesinanArray/python3/solution.py) |
 | 443 | Medium | [String Compression](medium/443.StringCompression) | [python3](medium/443.StringCompression/python3/solution.py) |
 | 448 | Easy | [Find All Numbers Disappeared in an Array](easy/448.FindAllNumbersDisappearedinanArray) | [python3](easy/448.FindAllNumbersDisappearedinanArray/python3/solution.py) |
@@ -287,6 +289,7 @@
 | 1009 | Easy | [Complement of Base 10 Integer](easy/1009.ComplementofBase10Integer) | [golang](easy/1009.ComplementofBase10Integer/golang/solution.go) |
 | 1017 | Medium | [Convert to Base -2](medium/1017.ConverttoBase2) | [python3](medium/1017.ConverttoBase2/python3/solution.py) |
 | 1018 | Easy | [Binary Prefix Divisible By 5](easy/1018.BinaryPrefixDivisibleBy5) | [python3](easy/1018.BinaryPrefixDivisibleBy5/python3/solution.py) |
+| 1021 | Easy | [Remove Outermost Parentheses](easy/1021.RemoveOutermostParentheses) | [c](easy/1021.RemoveOutermostParentheses/c/solution.c) |
 | 1028 | Hard | [Recover a Tree From Preorder Traversal](hard/1028.RecoveraTreeFromPreorderTraversal) | [c](hard/1028.RecoveraTreeFromPreorderTraversal/c/solution.c) |
 | 1046 | Easy | [Last Stone Weight](easy/1046.LastStoneWeight) | [python3](easy/1046.LastStoneWeight/python3/solution.py) |
 | 1047 | Easy | [Remove All Adjacent Duplicates In String](easy/1047.RemoveAllAdjacentDuplicatesInString) | [python3](easy/1047.RemoveAllAdjacentDuplicatesInString/python3/solution.py) |
@@ -327,12 +330,14 @@
 | 1356 | Easy | [Sort Integers by The Number of 1 Bits](easy/1356.SortIntegersbyTheNumberof1Bits) | [python3](easy/1356.SortIntegersbyTheNumberof1Bits/python3/solution.py) |
 | 1357 | Medium | [Apply Discount Every n Orders](medium/1357.ApplyDiscountEverynOrders) | [c](medium/1357.ApplyDiscountEverynOrders/c/solution.c) |
 | 1365 | Easy | [How Many Numbers Are Smaller Than the Current Number](easy/1365.HowManyNumbersAreSmallerThantheCurrentNumber) | [python3](easy/1365.HowManyNumbersAreSmallerThantheCurrentNumber/python3/solution.py) |
+| 1372 | Medium | [Longest ZigZag Path in a Binary Tree](medium/1372.LongestZigZagPathinaBinaryTree) | [c](medium/1372.LongestZigZagPathinaBinaryTree/c/solution.c) |
 | 1380 | Easy | [Lucky Numbers in a Matrix](easy/1380.LuckyNumbersinaMatrix) | [python3](easy/1380.LuckyNumbersinaMatrix/python3/solution.py) |
 | 1381 | Medium | [Design a Stack With Increment Operation](medium/1381.DesignaStackWithIncrementOperation) | [python3](medium/1381.DesignaStackWithIncrementOperation/python3/solution.py) |
 | 1415 | Medium | [The k-th Lexicographical String of All Happy Strings of Length n](medium/1415.ThekthLexicographicalStringofAllHappyStringsofLengthn) | [c](medium/1415.ThekthLexicographicalStringofAllHappyStringsofLengthn/c/solution.c), [python3](medium/1415.ThekthLexicographicalStringofAllHappyStringsofLengthn/python3/solution.py) |
 | 1422 | Easy | [Maximum Score After Splitting a String](easy/1422.MaximumScoreAfterSplittingaString) | [python3](easy/1422.MaximumScoreAfterSplittingaString/python3/solution.py) |
 | 1431 | Easy | [Kids With the Greatest Number of Candies](easy/1431.KidsWiththeGreatestNumberofCandies) | [python3](easy/1431.KidsWiththeGreatestNumberofCandies/python3/solution.py) |
 | 1436 | Easy | [Destination City](easy/1436.DestinationCity) | [python3](easy/1436.DestinationCity/python3/solution.py) |
+| 1448 | Medium | [Count Good Nodes in Binary Tree](medium/1448.CountGoodNodesinBinaryTree) | [c](medium/1448.CountGoodNodesinBinaryTree/c/solution.c) |
 | 1455 | Easy | [Check If a Word Occurs As a Prefix of Any Word in a Sentence](easy/1455.CheckIfaWordOccursAsaPrefixofAnyWordinaSentence) | [python3](easy/1455.CheckIfaWordOccursAsaPrefixofAnyWordinaSentence/python3/solution.py) |
 | 1456 | Medium | [Maximum Number of Vowels in a Substring of Given Length](medium/1456.MaximumNumberofVowelsinaSubstringofGivenLength) | [python3](medium/1456.MaximumNumberofVowelsinaSubstringofGivenLength/python3/solution.py) |
 | 1460 | Easy | [Make Two Arrays Equal by Reversing Subarrays](easy/1460.MakeTwoArraysEqualbyReversingSubarrays) | [python3](easy/1460.MakeTwoArraysEqualbyReversingSubarrays/python3/solution.py) |

@@ -1,11 +1,132 @@
 {
   "username": "c8763yee",
-  "totalSubmissions": 3127,
-  "acceptedSubmissions": 1746,
-  "problems": 538,
-  "problemLanguages": 681,
+  "totalSubmissions": 3144,
+  "acceptedSubmissions": 1759,
+  "problems": 543,
+  "problemLanguages": 687,
   "unavailable": [],
   "submissions": [
+    {
+      "id": "2212993509",
+      "questionId": "236",
+      "title": "Lowest Common Ancestor of a Binary Tree",
+      "titleSlug": "lowest-common-ancestor-of-a-binary-tree",
+      "difficulty": "Medium",
+      "language": "c",
+      "timestamp": 1796804900,
+      "path": "medium/236.LowestCommonAncestorofaBinaryTree/c/solution.c",
+      "sha256": "ac7912a19cdaa61559f7fb73ab3edf0b8c67466eca0b20f94a49008ccd469c4e"
+    },
+    {
+      "id": "2212988353",
+      "questionId": "1372",
+      "title": "Longest ZigZag Path in a Binary Tree",
+      "titleSlug": "longest-zigzag-path-in-a-binary-tree",
+      "difficulty": "Medium",
+      "language": "c",
+      "timestamp": 1796804424,
+      "path": "medium/1372.LongestZigZagPathinaBinaryTree/c/solution.c",
+      "sha256": "0b37c3c4ac1af10507cdacf188e967499b0868b463047c0015f17e4cf7fafe97"
+    },
+    {
+      "id": "2212868320",
+      "questionId": "437",
+      "title": "Path Sum III",
+      "titleSlug": "path-sum-iii",
+      "difficulty": "Medium",
+      "language": "c",
+      "timestamp": 1796794620,
+      "path": "medium/437.PathSumIII/c/solution.c",
+      "sha256": "40995f009028dbb3d14eb1f574db18853046fcab180f576e4096ddb2ef6f9d77"
+    },
+    {
+      "id": "2212861199",
+      "questionId": "1448",
+      "title": "Count Good Nodes in Binary Tree",
+      "titleSlug": "count-good-nodes-in-binary-tree",
+      "difficulty": "Medium",
+      "language": "c",
+      "timestamp": 1796794061,
+      "path": "medium/1448.CountGoodNodesinBinaryTree/c/solution.c",
+      "sha256": "c7b47a7ac0c844e03d1bc62d93328332034e21757b9a61edf42387fce7518391"
+    },
+    {
+      "id": "2212850612",
+      "questionId": "872",
+      "title": "Leaf-Similar Trees",
+      "titleSlug": "leaf-similar-trees",
+      "difficulty": "Easy",
+      "language": "python3",
+      "timestamp": 1796793212,
+      "path": "easy/872.LeafSimilarTrees/python3/solution.py",
+      "sha256": "aaea2c04a002d68a93fe1fa8ec1be579dfa91ad03c8ec11a6696fad723ff2b1b"
+    },
+    {
+      "id": "2212839056",
+      "questionId": "649",
+      "title": "Dota2 Senate",
+      "titleSlug": "dota2-senate",
+      "difficulty": "Medium",
+      "language": "python3",
+      "timestamp": 1796792270,
+      "path": "medium/649.Dota2Senate/python3/solution.py",
+      "sha256": "3be7d48ecf8d2dbae0b002f0a97d8606ed198862acf577de2648a537b998fad5"
+    },
+    {
+      "id": "2212824684",
+      "questionId": "394",
+      "title": "Decode String",
+      "titleSlug": "decode-string",
+      "difficulty": "Medium",
+      "language": "python3",
+      "timestamp": 1796791055,
+      "path": "medium/394.DecodeString/python3/solution.py",
+      "sha256": "4267a119402b5d216e733c158237d9774531927a139c7eb3ee68609a6fee8221"
+    },
+    {
+      "id": "2212810017",
+      "questionId": "1021",
+      "title": "Remove Outermost Parentheses",
+      "titleSlug": "remove-outermost-parentheses",
+      "difficulty": "Easy",
+      "language": "c",
+      "timestamp": 1796789745,
+      "path": "easy/1021.RemoveOutermostParentheses/c/solution.c",
+      "sha256": "24fcf70633ac9c32694fe34ed06c7b8cf166902047662277a3fbf5ffc4ce9f1a"
+    },
+    {
+      "id": "2212790756",
+      "questionId": "89",
+      "title": "Gray Code",
+      "titleSlug": "gray-code",
+      "difficulty": "Medium",
+      "language": "c",
+      "timestamp": 1796787736,
+      "path": "medium/89.GrayCode/c/solution.c",
+      "sha256": "bc763bc2e601d9e51dfa18e0693eb213cf3bf30d757e5f709880cba1fc85cb30"
+    },
+    {
+      "id": "2212789919",
+      "questionId": "89",
+      "title": "Gray Code",
+      "titleSlug": "gray-code",
+      "difficulty": "Medium",
+      "language": "python3",
+      "timestamp": 1796787644,
+      "path": "medium/89.GrayCode/python3/solution.py",
+      "sha256": "20ba9f332a1c94055a4a5f30454bbb6fb2c124e89e6e5075a613664afcc53bec"
+    },
+    {
+      "id": "2212788133",
+      "questionId": "90",
+      "title": "Subsets II",
+      "titleSlug": "subsets-ii",
+      "difficulty": "Medium",
+      "language": "python3",
+      "timestamp": 1796787417,
+      "path": "medium/90.SubsetsII/python3/solution.py",
+      "sha256": "bfb4a859395aff35f773c88c7fd79aec7bb57337a7aec18bf27fd8ce6c5887e9"
+    },
     {
       "id": "2212029462",
       "questionId": "2256",
@@ -38,17 +159,6 @@
       "timestamp": 1796637038,
       "path": "easy/3174.ClearDigits/c/solution.c",
       "sha256": "40d0523bdd2a92ae075273bf6ab3acd791b7a477c75b48ad06df5a5c2f53aebe"
-    },
-    {
-      "id": "2211334757",
-      "questionId": "394",
-      "title": "Decode String",
-      "titleSlug": "decode-string",
-      "difficulty": "Medium",
-      "language": "python3",
-      "timestamp": 1796632119,
-      "path": "medium/394.DecodeString/python3/solution.py",
-      "sha256": "ef8631d5ce534a0dc1a3b2a32fe238928a19768977fa0363e2d58010e9d571a8"
     },
     {
       "id": "2211314869",
@@ -1270,17 +1380,6 @@
       "timestamp": 1757902953,
       "path": "easy/1935.MaximumNumberofWordsYouCanType/c/solution.c",
       "sha256": "d70a78aaad93e8efb9c188234ddaf2afb8960f7bedef82fa90a5638af86f00e4"
-    },
-    {
-      "id": "1767950793",
-      "questionId": "89",
-      "title": "Gray Code",
-      "titleSlug": "gray-code",
-      "difficulty": "Medium",
-      "language": "c",
-      "timestamp": 1757657914,
-      "path": "medium/89.GrayCode/c/solution.c",
-      "sha256": "f8be785ea7c8a3e2940ac285f6c86babcefa2c05b636fe504178ff3f2059d5c7"
     },
     {
       "id": "1767855849",
@@ -4088,17 +4187,6 @@
       "sha256": "061916b4d8a5bbaa910cd9f445a93e4f2d1d2aaba234e5a65164e67eff995d7d"
     },
     {
-      "id": "1141010150",
-      "questionId": "872",
-      "title": "Leaf-Similar Trees",
-      "titleSlug": "leaf-similar-trees",
-      "difficulty": "Easy",
-      "language": "python3",
-      "timestamp": 1704767649,
-      "path": "easy/872.LeafSimilarTrees/python3/solution.py",
-      "sha256": "ae23032aeb290bc190a58da39dc671b31fe4238374874561e5179c0816a35b4f"
-    },
-    {
       "id": "1140259726",
       "questionId": "2260",
       "title": "Minimum Consecutive Cards to Pick Up",
@@ -5815,17 +5903,6 @@
       "sha256": "d3b59d9a6d2f6349616abf1d5c3ecfa99e34838e2509305608bfe7c052418fd0"
     },
     {
-      "id": "946748997",
-      "questionId": "89",
-      "title": "Gray Code",
-      "titleSlug": "gray-code",
-      "difficulty": "Medium",
-      "language": "python3",
-      "timestamp": 1683564639,
-      "path": "medium/89.GrayCode/python3/solution.py",
-      "sha256": "9b7ba6e067cdd6b0a7ed2277cf9f91425ea88265852acd5b448f227d0be61fe2"
-    },
-    {
       "id": "946327849",
       "questionId": "1572",
       "title": "Matrix Diagonal Sum",
@@ -5868,17 +5945,6 @@
       "timestamp": 1683166174,
       "path": "medium/650.2KeysKeyboard/python3/solution.py",
       "sha256": "3225a895321029a40a653c5581ed63d25cfec8a995ad38aa909e6c1f09178d9a"
-    },
-    {
-      "id": "944099418",
-      "questionId": "649",
-      "title": "Dota2 Senate",
-      "titleSlug": "dota2-senate",
-      "difficulty": "Medium",
-      "language": "python3",
-      "timestamp": 1683164060,
-      "path": "medium/649.Dota2Senate/python3/solution.py",
-      "sha256": "c469e7a2d121ba1d4af4caba23e2b3241744b5b29adda8c2951b354cb3482229"
     },
     {
       "id": "943122277",

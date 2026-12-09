@@ -1,19 +1,19 @@
 class Solution:
     def predictPartyVictory(self, senate: str) -> str:
-        size = len(senate)
-        Radiant = deque()
-        dire = deque()
+        dequeR = deque([])
+        dequeD = deque([])
+        n = len(senate)
         for i, e in enumerate(senate):
             if e == 'R':
-                Radiant.append(i)
+                dequeR.append(i)
             else:
-                dire.append(i)
-
-        while Radiant and dire:
-            r = Radiant.popleft()
-            d = dire.popleft()
-            if r < d:
-                Radiant.append(r+size)
+                dequeD.append(i)
+        while(dequeR and dequeD):
+            r_top = dequeR.popleft()
+            d_top = dequeD.popleft()
+            if r_top < d_top:
+                dequeR.append(r_top+n)
             else:
-                dire.append(d+size)
-        return 'Radiant' if Radiant else 'Dire'
+                dequeD.append(d_top+n)
+        
+        return "Radiant" if len(dequeR) != 0 else "Dire"

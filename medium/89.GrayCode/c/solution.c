@@ -3,8 +3,8 @@
  */
 int* grayCode(int n, int* returnSize) {
     *returnSize=(1<<n);
-    int *arr = calloc(*returnSize, sizeof(int));
-    for(int i=1;i<(*returnSize);i++){
+    int *arr = malloc(*returnSize * sizeof(int));
+    for(int i=0;i<(*returnSize);i++){
        arr[i] = i^(i>>1); 
     }
     return arr;

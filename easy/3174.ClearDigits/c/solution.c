@@ -2,18 +2,22 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <stdlib.h>
-#include <string.h>
 
 static int is_lower(int x) { return x >= 'a' && x <= 'z'; }
 
-#define STACK_DEFINE(Type, Name)                                   \
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <stdlib.h>
+
+#define STACK_DEFINE(Type, Name, prefix)                           \
     struct Name {                                                  \
         Type *data;                                                \
         size_t capacity;                                           \
         size_t size;                                               \
     };                                                             \
                                                                    \
-    struct Name *Name##_init(size_t capacity) {                    \
+    struct Name *prefix##_init(size_t capacity) {                  \
         if (capacity > SIZE_MAX / sizeof(Type))                    \
             return NULL;                                           \
                                                                    \
@@ -33,35 +37,35 @@ static int is_lower(int x) { return x >= 'a' && x <= 'z'; }
         return stack;                                              \
     }                                                              \
                                                                    \
-    void Name##_free(struct Name *stack) {                         \
+    void prefix##_free(struct Name *stack) {                       \
         if (stack) {                                               \
             free(stack->data);                                     \
             free(stack);                                           \
         }                                                          \
     }                                                              \
                                                                    \
-    bool Name##_push(struct Name *stack, Type value) {             \
+    bool prefix##_push(struct Name *stack, Type value) {           \
         if (stack->size == stack->capacity)                        \
             return false;                                          \
         stack->data[stack->size++] = value;                        \
         return true;                                               \
     }                                                              \
                                                                    \
-    bool Name##_top(const struct Name *stack, Type *out) {         \
+    bool prefix##_top(const struct Name *stack, Type *out) {       \
         if (stack->size == 0)                                      \
             return false;                                          \
         *out = stack->data[stack->size - 1];                       \
         return true;                                               \
     }                                                              \
                                                                    \
-    bool Name##_pop(struct Name *stack, Type *out) {               \
-        if (!Name##_top(stack, out))                               \
+    bool prefix##_pop(struct Name *stack, Type *out) {             \
+        if (!prefix##_top(stack, out))                             \
             return false;                                          \
         stack->size--;                                             \
         return true;                                               \
     }
 
-STACK_DEFINE(char, stack)
+STACK_DEFINE(char, stack, stack)
 char* clearDigits(char* s) {
     struct stack *stack = stack_init(strlen(s) + 1);
     if (!stack)

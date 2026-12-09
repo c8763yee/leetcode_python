@@ -4,24 +4,27 @@
 #         self.val = val
 #         self.left = left
 #         self.right = right
+
+def dfs(root, q):
+    if root is None:
+        return
+    
+    dfs(root.left, q)
+    if not (root.left or root.right):
+        q.append(root.val)
+        return
+    dfs(root.right, q)
 class Solution:
-    def leafSimilar(self, root1: Optional[TreeNode], root2: Optional[TreeNode]) -> bool:
-        root1_leaf = []
-        root2_leaf = []
-        def preorder(node, arr):
+    def leafSimilar(self, root1: TreeNode | None, root2: TreeNode | None) -> bool:
+        q1 = deque([])
+        q2 = deque([])
+        dfs(root1, q1)
+        dfs(root2, q2)
 
-            if node is None:
-                return
+        while q1 and q2:
+            ele1 = q1.popleft()
+            ele2 = q2.popleft()
+            if ele1 != ele2:
+                return False
 
-            if node.left is None and node.right is None:
-                arr.append(node.val)
-
-            preorder(node.left, arr)
-            preorder(node.right, arr)
-
-        preorder(root1, root1_leaf)
-        preorder(root2, root2_leaf)
-
-        return root1_leaf == root2_leaf
-
-        
+        return not (q1 or q2)
