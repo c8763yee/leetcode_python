@@ -1,11 +1,77 @@
 {
   "username": "c8763yee",
-  "totalSubmissions": 3144,
-  "acceptedSubmissions": 1759,
-  "problems": 543,
-  "problemLanguages": 687,
+  "totalSubmissions": 3156,
+  "acceptedSubmissions": 1767,
+  "problems": 544,
+  "problemLanguages": 689,
   "unavailable": [],
   "submissions": [
+    {
+      "id": "2213722577",
+      "questionId": "1161",
+      "title": "Maximum Level Sum of a Binary Tree",
+      "titleSlug": "maximum-level-sum-of-a-binary-tree",
+      "difficulty": "Medium",
+      "language": "c",
+      "timestamp": 1796885088,
+      "path": "medium/1161.MaximumLevelSumofaBinaryTree/c/solution.c",
+      "sha256": "52312239634008a79a48c690eae4db592b9d97a0332efd5de1012742b393c128"
+    },
+    {
+      "id": "2213687344",
+      "questionId": "3",
+      "title": "Longest Substring Without Repeating Characters",
+      "titleSlug": "longest-substring-without-repeating-characters",
+      "difficulty": "Medium",
+      "language": "python3",
+      "timestamp": 1796882709,
+      "path": "medium/3.LongestSubstringWithoutRepeatingCharacters/python3/solution.py",
+      "sha256": "887d5791cf8da30ee7158070e57a50969586c2e9d942aa2ed3a9f76d4b7a0875"
+    },
+    {
+      "id": "2213677370",
+      "questionId": "1",
+      "title": "Two Sum",
+      "titleSlug": "two-sum",
+      "difficulty": "Easy",
+      "language": "python3",
+      "timestamp": 1796881975,
+      "path": "easy/1.TwoSum/python3/solution.py",
+      "sha256": "16910898d37991db6e7eede21f2e76b4aa14c76363680194e36778a5120776db"
+    },
+    {
+      "id": "2213672126",
+      "questionId": "128",
+      "title": "Longest Consecutive Sequence",
+      "titleSlug": "longest-consecutive-sequence",
+      "difficulty": "Medium",
+      "language": "python3",
+      "timestamp": 1796881584,
+      "path": "medium/128.LongestConsecutiveSequence/python3/solution.py",
+      "sha256": "3a8b4e1701c46326714ac4729c99d2536c72bce0251929546588cd78eb3f29dc"
+    },
+    {
+      "id": "2213648337",
+      "questionId": "2295",
+      "title": "Replace Elements in an Array",
+      "titleSlug": "replace-elements-in-an-array",
+      "difficulty": "Medium",
+      "language": "python3",
+      "timestamp": 1796879710,
+      "path": "medium/2295.ReplaceElementsinanArray/python3/solution.py",
+      "sha256": "a207b9ddbfa4873e7a75e9a78df08f5a5f92abb2274ec84ed872d75bdcb01510"
+    },
+    {
+      "id": "2213109182",
+      "questionId": "199",
+      "title": "Binary Tree Right Side View",
+      "titleSlug": "binary-tree-right-side-view",
+      "difficulty": "Medium",
+      "language": "c",
+      "timestamp": 1796814588,
+      "path": "medium/199.BinaryTreeRightSideView/c/solution.c",
+      "sha256": "a248f0472348cc2d982236319ae70aa6e2f018e9e6acc0dfef0266d4d5affec2"
+    },
     {
       "id": "2212993509",
       "questionId": "236",
@@ -942,17 +1008,6 @@
       "sha256": "3b7f595292b35b88c9daffd32c60e367f0b50e9f5825e16d5f36dc4b3f9f485c"
     },
     {
-      "id": "2173858036",
-      "questionId": "1",
-      "title": "Two Sum",
-      "titleSlug": "two-sum",
-      "difficulty": "Easy",
-      "language": "python3",
-      "timestamp": 1792157904,
-      "path": "easy/1.TwoSum/python3/solution.py",
-      "sha256": "6559182f3511b6b07c03b64ebfd422b22e034037b1c6a1a673584bc3cf807149"
-    },
-    {
       "id": "2172922823",
       "questionId": "856",
       "title": "Score of Parentheses",
@@ -1789,17 +1844,6 @@
       "sha256": "ff103a272651b4f487471a6d94a6b64a8074349a3c87c38a12054f2132f3e73a"
     },
     {
-      "id": "1435966570",
-      "questionId": "128",
-      "title": "Longest Consecutive Sequence",
-      "titleSlug": "longest-consecutive-sequence",
-      "difficulty": "Medium",
-      "language": "python3",
-      "timestamp": 1730099518,
-      "path": "medium/128.LongestConsecutiveSequence/python3/solution.py",
-      "sha256": "6a35aa011d6e2c143130a5fcada25e28155816dabc1e3c77fa646605a2d1a0b8"
-    },
-    {
       "id": "1435952613",
       "questionId": "2501",
       "title": "Longest Square Streak in an Array",
@@ -2205,17 +2249,6 @@
       "timestamp": 1721702026,
       "path": "easy/1636.SortArraybyIncreasingFrequency/cpp/solution.cpp",
       "sha256": "b53fcefac4af3227d14cf22bcb26f99888823633fb91b55415075e615726149c"
-    },
-    {
-      "id": "1329639140",
-      "questionId": "2295",
-      "title": "Replace Elements in an Array",
-      "titleSlug": "replace-elements-in-an-array",
-      "difficulty": "Medium",
-      "language": "python3",
-      "timestamp": 1721661400,
-      "path": "medium/2295.ReplaceElementsinanArray/python3/solution.py",
-      "sha256": "272d48f1133e421a04d32d1f375f79031672b1e9312bc1bd36a050976f3052ac"
     },
     {
       "id": "1329630728",
@@ -4427,17 +4460,6 @@
       "timestamp": 1703686445,
       "path": "easy/101.SymmetricTree/python3/solution.py",
       "sha256": "0cbb6cd584a0f66be2b3d1dd91ddacfadb7b0dd71383366ac0007ba9115ec170"
-    },
-    {
-      "id": "1129642554",
-      "questionId": "3",
-      "title": "Longest Substring Without Repeating Characters",
-      "titleSlug": "longest-substring-without-repeating-characters",
-      "difficulty": "Medium",
-      "language": "python3",
-      "timestamp": 1703677087,
-      "path": "medium/3.LongestSubstringWithoutRepeatingCharacters/python3/solution.py",
-      "sha256": "18ff4136ae4ed658732aeef07f3c76a6e52cd1ff391cb0770f7eb952e15b7e67"
     },
     {
       "id": "1129397057",

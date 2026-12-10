@@ -135,7 +135,7 @@
 | 196 | Easy | [Delete Duplicate Emails](easy/196.DeleteDuplicateEmails) | [mysql](easy/196.DeleteDuplicateEmails/mysql/solution.sql) |
 | 197 | Easy | [Rising Temperature](easy/197.RisingTemperature) | [mssql](easy/197.RisingTemperature/mssql/solution.sql) |
 | 198 | Medium | [House Robber](medium/198.HouseRobber) | [python3](medium/198.HouseRobber/python3/solution.py), [rust](medium/198.HouseRobber/rust/solution.rs) |
-| 199 | Medium | [Binary Tree Right Side View](medium/199.BinaryTreeRightSideView) | [python3](medium/199.BinaryTreeRightSideView/python3/solution.py) |
+| 199 | Medium | [Binary Tree Right Side View](medium/199.BinaryTreeRightSideView) | [c](medium/199.BinaryTreeRightSideView/c/solution.c), [python3](medium/199.BinaryTreeRightSideView/python3/solution.py) |
 | 200 | Medium | [Number of Islands](medium/200.NumberofIslands) | [c](medium/200.NumberofIslands/c/solution.c) |
 | 201 | Medium | [Bitwise AND of Numbers Range](medium/201.BitwiseANDofNumbersRange) | [python3](medium/201.BitwiseANDofNumbersRange/python3/solution.py) |
 | 202 | Easy | [Happy Number](easy/202.HappyNumber) | [python3](easy/202.HappyNumber/python3/solution.py) |
@@ -308,6 +308,7 @@
 | 1154 | Easy | [Day of the Year](easy/1154.DayoftheYear) | [python3](easy/1154.DayoftheYear/python3/solution.py) |
 | 1155 | Medium | [Number of Dice Rolls With Target Sum](medium/1155.NumberofDiceRollsWithTargetSum) | [python3](medium/1155.NumberofDiceRollsWithTargetSum/python3/solution.py) |
 | 1160 | Easy | [Find Words That Can Be Formed by Characters](easy/1160.FindWordsThatCanBeFormedbyCharacters) | [python3](easy/1160.FindWordsThatCanBeFormedbyCharacters/python3/solution.py) |
+| 1161 | Medium | [Maximum Level Sum of a Binary Tree](medium/1161.MaximumLevelSumofaBinaryTree) | [c](medium/1161.MaximumLevelSumofaBinaryTree/c/solution.c) |
 | 1190 | Medium | [Reverse Substrings Between Each Pair of Parentheses](medium/1190.ReverseSubstringsBetweenEachPairofParentheses) | [python3](medium/1190.ReverseSubstringsBetweenEachPairofParentheses/python3/solution.py) |
 | 1195 | Medium | [Fizz Buzz Multithreaded](medium/1195.FizzBuzzMultithreaded) | [python3](medium/1195.FizzBuzzMultithreaded/python3/solution.py) |
 | 1207 | Easy | [Unique Number of Occurrences](easy/1207.UniqueNumberofOccurrences) | [python3](easy/1207.UniqueNumberofOccurrences/python3/solution.py) |
