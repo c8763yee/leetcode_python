@@ -1,11 +1,22 @@
 {
   "username": "c8763yee",
-  "totalSubmissions": 3156,
-  "acceptedSubmissions": 1767,
-  "problems": 544,
-  "problemLanguages": 689,
+  "totalSubmissions": 3159,
+  "acceptedSubmissions": 1769,
+  "problems": 545,
+  "problemLanguages": 690,
   "unavailable": [],
   "submissions": [
+    {
+      "id": "2215320688",
+      "questionId": "3732",
+      "title": "Maximum Product of Three Elements After One Replacement",
+      "titleSlug": "maximum-product-of-three-elements-after-one-replacement",
+      "difficulty": "Medium",
+      "language": "python3",
+      "timestamp": 1797068657,
+      "path": "medium/3732.MaximumProductofThreeElementsAfterOneReplacement/python3/solution.py",
+      "sha256": "05ca0914de3bede6fae27836c12aebb99952dfee0be96835b80b4c8c74332d9f"
+    },
     {
       "id": "2213722577",
       "questionId": "1161",

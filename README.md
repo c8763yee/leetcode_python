@@ -540,6 +540,7 @@
 | 3693 | Medium | [Climbing Stairs II](medium/3693.ClimbingStairsII) | [python3](medium/3693.ClimbingStairsII/python3/solution.py) |
 | 3723 | Medium | [Maximize Sum of Squares of Digits](medium/3723.MaximizeSumofSquaresofDigits) | [c](medium/3723.MaximizeSumofSquaresofDigits/c/solution.c) |
 | 3727 | Medium | [Maximum Alternating Sum of Squares](medium/3727.MaximumAlternatingSumofSquares) | [c](medium/3727.MaximumAlternatingSumofSquares/c/solution.c), [python3](medium/3727.MaximumAlternatingSumofSquares/python3/solution.py) |
+| 3732 | Medium | [Maximum Product of Three Elements After One Replacement](medium/3732.MaximumProductofThreeElementsAfterOneReplacement) | [python3](medium/3732.MaximumProductofThreeElementsAfterOneReplacement/python3/solution.py) |
 | 3736 | Easy | [Minimum Moves to Equal Array Elements III](easy/3736.MinimumMovestoEqualArrayElementsIII) | [c](easy/3736.MinimumMovestoEqualArrayElementsIII/c/solution.c) |
 | 3870 | Easy | [Count Commas in Range](easy/3870.CountCommasinRange) | [c](easy/3870.CountCommasinRange/c/solution.c) |
 | 3871 | Medium | [Count Commas in Range II](medium/3871.CountCommasinRangeII) | [c](medium/3871.CountCommasinRangeII/c/solution.c), [rust](medium/3871.CountCommasinRangeII/rust/solution.rs) |
