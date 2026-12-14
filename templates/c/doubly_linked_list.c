@@ -1,35 +1,41 @@
 #include <stdlib.h>
 
-typedef struct DListNode {
-    int value;
-    struct DListNode *prev;
-    struct DListNode *next;
-} DListNode;
+/* Name is the node type. The list uses a circular sentinel node. */
+#define DLIST_DEFINE(Type, Name)                                          \
+    struct Name {                                                         \
+        Type value;                                                       \
+        struct Name *prev;                                                \
+        struct Name *next;                                                \
+    };                                                                    \
+                                                                          \
+    struct Name *Name##_init(void) {                                      \
+        struct Name *sentinel = malloc(sizeof(*sentinel));                \
+        if (!sentinel)                                                    \
+            return NULL;                                                  \
+                                                                          \
+        *sentinel = (struct Name){.prev = sentinel, .next = sentinel};    \
+        return sentinel;                                                  \
+    }                                                                     \
+                                                                          \
+    void Name##_insert_after(struct Name *position, struct Name *node) {  \
+        node->prev = position;                                            \
+        node->next = position->next;                                      \
+        position->next->prev = node;                                      \
+        position->next = node;                                            \
+    }                                                                     \
+                                                                          \
+    void Name##_remove(struct Name *node) {                               \
+        node->prev->next = node->next;                                    \
+        node->next->prev = node->prev;                                    \
+        node->prev = node;                                                \
+        node->next = node;                                                \
+    }                                                                     \
+                                                                          \
+    void Name##_move_to_front(struct Name *sentinel, struct Name *node) { \
+        Name##_remove(node);                                              \
+        Name##_insert_after(sentinel, node);                              \
+    }
 
-DListNode *dlist_init(void) {
-    DListNode *sentinel = malloc(sizeof(*sentinel));
-    if (!sentinel)
-        return NULL;
-
-    *sentinel = (DListNode){.prev = sentinel, .next = sentinel};
-    return sentinel;
-}
-
-void dlist_insert_after(DListNode *position, DListNode *node) {
-    node->prev = position;
-    node->next = position->next;
-    position->next->prev = node;
-    position->next = node;
-}
-
-void dlist_remove(DListNode *node) {
-    node->prev->next = node->next;
-    node->next->prev = node->prev;
-    node->prev = node;
-    node->next = node;
-}
-
-void dlist_move_to_front(DListNode *sentinel, DListNode *node) {
-    dlist_remove(node);
-    dlist_insert_after(sentinel, node);
-}
+#ifndef DLIST_NO_DEFAULT
+DLIST_DEFINE(int, DListNode)
+#endif

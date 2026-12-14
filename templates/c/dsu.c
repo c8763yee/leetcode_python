@@ -3,75 +3,81 @@
 #include <stdint.h>
 #include <stdlib.h>
 
-typedef struct {
-    size_t *parent;
-    size_t *size;
-    size_t components;
-} Dsu;
-
-void dsu_free(Dsu *dsu) {
-    if (dsu) {
-        free(dsu->parent);
-        free(dsu->size);
-        free(dsu);
+/* Type is the integer type of node indices and set sizes. */
+#define DSU_DEFINE(Type, Name)                                   \
+    struct Name {                                                \
+        Type *parent;                                            \
+        Type *size;                                              \
+        size_t components;                                       \
+    };                                                           \
+                                                                 \
+    void Name##_free(struct Name *dsu) {                         \
+        if (dsu) {                                               \
+            free(dsu->parent);                                   \
+            free(dsu->size);                                     \
+            free(dsu);                                           \
+        }                                                        \
+    }                                                            \
+                                                                 \
+    struct Name *Name##_init(size_t n) {                         \
+        if (n > SIZE_MAX / sizeof(Type) || (size_t)(Type)n != n) \
+            return NULL;                                         \
+                                                                 \
+        struct Name *dsu = malloc(sizeof(*dsu));                 \
+        if (!dsu)                                                \
+            return NULL;                                         \
+                                                                 \
+        *dsu = (struct Name){.components = n};                   \
+        if (n == 0)                                              \
+            return dsu;                                          \
+                                                                 \
+        dsu->parent = malloc(n * sizeof(*dsu->parent));          \
+        if (!dsu->parent) {                                      \
+            Name##_free(dsu);                                    \
+            return NULL;                                         \
+        }                                                        \
+        dsu->size = malloc(n * sizeof(*dsu->size));              \
+        if (!dsu->size) {                                        \
+            Name##_free(dsu);                                    \
+            return NULL;                                         \
+        }                                                        \
+        for (size_t i = 0; i < n; i++) {                         \
+            dsu->parent[i] = (Type)i;                            \
+            dsu->size[i] = 1;                                    \
+        }                                                        \
+        return dsu;                                              \
+    }                                                            \
+                                                                 \
+    Type Name##_find(struct Name *dsu, Type node) {              \
+        while (dsu->parent[node] != node) {                      \
+            dsu->parent[node] = dsu->parent[dsu->parent[node]];  \
+            node = dsu->parent[node];                            \
+        }                                                        \
+        return node;                                             \
+    }                                                            \
+                                                                 \
+    bool Name##_union(struct Name *dsu, Type a, Type b) {        \
+        Type root_a = Name##_find(dsu, a);                       \
+        Type root_b = Name##_find(dsu, b);                       \
+        if (root_a == root_b)                                    \
+            return false;                                        \
+                                                                 \
+        if (dsu->size[root_a] < dsu->size[root_b]) {             \
+            Type swap = root_a;                                  \
+            root_a = root_b;                                     \
+            root_b = swap;                                       \
+        }                                                        \
+                                                                 \
+        dsu->parent[root_b] = root_a;                            \
+        dsu->size[root_a] += dsu->size[root_b];                  \
+        dsu->components--;                                       \
+        return true;                                             \
+    }                                                            \
+                                                                 \
+    Type Name##_component_size(struct Name *dsu, Type node) {    \
+        return dsu->size[Name##_find(dsu, node)];                \
     }
-}
 
-Dsu *dsu_init(size_t n) {
-    if (n > SIZE_MAX / sizeof(size_t))
-        return NULL;
-
-    Dsu *dsu = malloc(sizeof(*dsu));
-    if (!dsu)
-        return NULL;
-
-    *dsu = (Dsu){.components = n};
-    if (n == 0)
-        return dsu;
-
-    dsu->parent = malloc(n * sizeof(*dsu->parent));
-    if (!dsu->parent) {
-        dsu_free(dsu);
-        return NULL;
-    }
-    dsu->size = malloc(n * sizeof(*dsu->size));
-    if (!dsu->size) {
-        dsu_free(dsu);
-        return NULL;
-    }
-    for (size_t i = 0; i < n; i++) {
-        dsu->parent[i] = i;
-        dsu->size[i] = 1;
-    }
-    return dsu;
-}
-
-size_t dsu_find(Dsu *dsu, size_t node) {
-    while (dsu->parent[node] != node) {
-        dsu->parent[node] = dsu->parent[dsu->parent[node]];
-        node = dsu->parent[node];
-    }
-    return node;
-}
-
-bool dsu_union(Dsu *dsu, size_t a, size_t b) {
-    size_t root_a = dsu_find(dsu, a);
-    size_t root_b = dsu_find(dsu, b);
-    if (root_a == root_b)
-        return false;
-
-    if (dsu->size[root_a] < dsu->size[root_b]) {
-        size_t swap = root_a;
-        root_a = root_b;
-        root_b = swap;
-    }
-
-    dsu->parent[root_b] = root_a;
-    dsu->size[root_a] += dsu->size[root_b];
-    dsu->components--;
-    return true;
-}
-
-size_t dsu_component_size(Dsu *dsu, size_t node) {
-    return dsu->size[dsu_find(dsu, node)];
-}
+#ifndef DSU_NO_DEFAULT
+DSU_DEFINE(size_t, Dsu)
+#endif

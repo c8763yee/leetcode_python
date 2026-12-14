@@ -7,7 +7,7 @@
 | [動態陣列](vector.c) | `IntVector_push` 攤銷 O(1)、`IntVector_pop` O(1)、`IntVector_reserve` 最壞 O(n) | 78 Subsets |
 | [堆疊 Stack](stack.c) | `IntStack_push`、`IntStack_top`、`IntStack_pop` 都是 O(1) | 20 Valid Parentheses、739 Daily Temperatures |
 | [佇列 Queue／雙端佇列 Deque](deque.c) | 環形陣列，兩端插入、查看、移除都是 O(1) | 622 Design Circular Queue、641 Design Circular Deque、239 Sliding Window Maximum |
-| [單向鏈結串列](linked_list.c) | `list_reverse` 反轉、`list_middle` 找中點、`list_merge_sorted` 合併，時間與走訪節點數成正比，額外空間 O(1) | [206 反轉](../../easy/206.ReverseLinkedList/c/solution.c)、[876 中點](../../easy/876.MiddleOfTheLinkedList/c/solution.c)、[21 合併](../../easy/21.MergeTwoSortedLists/c/solution.c) |
+| [單向鏈結串列](linked_list.c) | `List_reverse` 反轉、`List_middle` 找中點、`List_merge_sorted` 合併，時間與走訪節點數成正比，額外空間 O(1) | [206 反轉](../../easy/206.ReverseLinkedList/c/solution.c)、[876 中點](../../easy/876.MiddleOfTheLinkedList/c/solution.c)、[21 合併](../../easy/21.MergeTwoSortedLists/c/solution.c) |
 | [雙向鏈結串列](doubly_linked_list.c) | 循環哨兵節點，插入、移除與移到首位都是 O(1) | [146 LRU Cache](../../medium/146.LRUCache/c/solution.c) |
 | [二元樹與 BST](binary_tree.c) | 前序、中序、後序 O(n)，BST 搜尋 O(h)，其中 h 為樹高 | 94 Binary Tree Inorder Traversal、[700 BST 搜尋](../../easy/700.SearchinaBinarySearchTree/c/solution.c) |
 | [二元堆 Heap／優先佇列](heap.c) | 支援最小堆與最大堆，建堆 O(n)、查看堆頂 O(1)、插入和取出 O(log n) | 215 Kth Largest Element in an Array、[3066 最小堆](../../medium/3066.MinimumOperationstoExceedThresholdValueII/c/solution.c) |
@@ -25,7 +25,7 @@
 
 ```c
 struct ListNode *reverseList(struct ListNode *head) {
-    return list_reverse(head);
+    return List_reverse(head);
 }
 ```
 
@@ -80,13 +80,23 @@ toggle_bit(flags, 4);           /* 0x21 */
 
 ## 指定元素型態
 
-貼上需要的模板後，在題目函式外呼叫對應的巨集。兩個參數依序是元素型態與 `Name`。`Name` 同時用於 `struct Name` 和 `Name_*` 函式。同一份模板可以用不同的 `Name` 產生多組操作，例如 `struct IntStack` 搭配 `IntStack_push`，以及 `struct PointStack` 搭配 `PointStack_push`。
+除了數值運算巨集，每份模板都提供 `X_DEFINE` 巨集，並在檔尾產生一組內建版本。多數巨集的參數依序是型態與 `Name`，Heap 和 Hash Map 的額外參數見下表。貼上需要的模板後，在題目函式外呼叫對應的巨集。`Name` 同時用於 `struct Name` 和 `Name_*` 函式；單向串列與二元樹操作題目提供的節點，只產生 `Name_*` 函式。同一份模板可以用不同的 `Name` 產生多組操作，例如 `struct IntStack` 搭配 `IntStack_push`，以及 `struct PointStack` 搭配 `PointStack_push`。
 
-| 模板 | 自訂型態範例 | 內建型態與前綴 |
+| 模板 | 巨集與自訂範例 | 內建型態與前綴 |
 | --- | --- | --- |
 | [Stack](stack.c) | `STACK_DEFINE(struct Point, PointStack)` | `struct IntStack`、`IntStack_*` |
 | [Vector](vector.c) | `VECTOR_DEFINE(struct Point, PointVector)` | `struct IntVector`、`IntVector_*` |
 | [Deque](deque.c) | `DEQUE_DEFINE(struct Point, PointDeque)` | `struct IntDeque`、`IntDeque_*` |
+| [Heap](heap.c) | `HEAP_DEFINE(int, IndexHeap, cmp_by_dist)`，第三個參數是與 `qsort` 相同格式的比較函式 | `struct IntHeap`（元素為 `long long`）、`IntHeap_*` |
+| [Hash Map](hash_map.c) | `HASH_MAP_DEFINE(long long, int, LongMap)`，參數依序為 key、value、`Name` | `struct IntHashMap`、`IntHashMap_*` |
+| [Graph](graph.c) | `GRAPH_DEFINE(long long, LongGraph)`，`Type` 是邊權重 | `struct Graph`、`Graph_*` |
+| [DSU](dsu.c) | `DSU_DEFINE(int, IntDsu)`，`Type` 是節點索引與集合大小 | `struct Dsu`（`size_t`）、`Dsu_*` |
+| [Trie](trie.c) | `TRIE_DEFINE(int, IntTrie)`，`Type` 是子節點索引 | `struct Trie`（`size_t`）、`Trie_*` |
+| [Fenwick Tree](fenwick_tree.c) | `FENWICK_TREE_DEFINE(int, IntFenwick)`，`Type` 是值與總和 | `struct FenwickTree`（`long long`）、`FenwickTree_*` |
+| [Segment Tree](segment_tree.c) | `SEGMENT_TREE_DEFINE(int, IntSegmentTree)`，`Type` 是值與總和 | `struct SegmentTree`（`long long`）、`SegmentTree_*` |
+| [雙向鏈結串列](doubly_linked_list.c) | `DLIST_DEFINE(struct Pair, LruNode)`，`Name` 是節點型態 | `struct DListNode`（`int value`）、`DListNode_*` |
+| [單向鏈結串列](linked_list.c) | `LIST_DEFINE(struct MyNode, MyList)`，第一個參數是含 `val`、`next` 的節點 | `List_*`，操作 `struct ListNode` |
+| [二元樹與 BST](binary_tree.c) | `BINARY_TREE_DEFINE(struct MyNode, MyTree)`，第一個參數是含 `val`、`left`、`right` 的節點 | `Tree_*`，操作 `struct TreeNode` |
 
 以下以 Stack 為例。Vector 可用 `struct PointVector *v = PointVector_init();` 建立，並用 `PointVector_destroy(v)` 釋放。Deque 可用 `struct PointDeque *d = PointDeque_init(2);` 建立，用完呼叫 `PointDeque_free(d)`。
 
@@ -112,27 +122,43 @@ void example(void) {
 }
 ```
 
-如果只需要自訂型態，可在貼上的模板前加上 `#define STACK_NO_DEFAULT` 停用內建整數版本，再於模板後寫 `STACK_DEFINE(char, CharStack)`。Vector 和 Deque 分別使用 `VECTOR_NO_DEFAULT` 和 `DEQUE_NO_DEFAULT`。
+Heap 的第三個參數是比較函式，格式與 `qsort` 相同：`int cmp(const void *a, const void *b)`。`*a` 小於、等於或大於 `*b` 時，分別回傳負數、0 或正數。`Name_init(capacity, true)` 建立最小堆，先取出最小的元素；傳入 `false` 則建立最大堆。內建的 `IntHeap` 使用 `IntHeap_cmp` 比較 `long long`。比較函式須在 `HEAP_DEFINE` 之前宣告。下例依全域陣列 `dist` 排序頂點索引：
+
+```c
+int dist[100];
+
+static int cmp_by_dist(const void *a, const void *b) {
+    int x = dist[*(const int *)a];
+    int y = dist[*(const int *)b];
+    return (x > y) - (x < y);
+}
+
+HEAP_DEFINE(int, IndexHeap, cmp_by_dist)
+```
+
+Hash Map 的 key 須為整數型態，傳入浮點數或指標會在編譯時期失敗。DSU 和 Trie 的 `Type` 須為整數型態，`init` 會拒絕超出 `Type` 範圍的數量，例如 `uint8_t` 最多 255 個節點。`Type` 直接接在 `*` 前面，陣列或函式指標型態請先用 `typedef` 命名。
+
+如果只需要自訂型態，可在貼上的模板前加上 `#define STACK_NO_DEFAULT` 停用內建版本，再於模板後寫 `STACK_DEFINE(char, CharStack)`。其他模板依巨集名稱使用 `X_NO_DEFAULT`，例如 `VECTOR_NO_DEFAULT`、`HASH_MAP_NO_DEFAULT`、`SEGMENT_TREE_NO_DEFAULT`、`DLIST_NO_DEFAULT`。
 
 ## 容量、索引與記憶體
 
-各容器的 `*_init` 與 `segment_tree_build` 會各自配置容器及其內部儲存空間，並回傳指標。配置失敗會回傳 `NULL`，操作前應先檢查。用完請呼叫對應的釋放函式。
+各容器的 `Name_init` 會配置容器及其內部儲存空間，並回傳指標。配置失敗會回傳 `NULL`，操作前應先檢查。用完請呼叫對應的釋放函式。下表使用內建名稱。
 
 | 模板 | 建立 | 釋放 |
 | --- | --- | --- |
-| Heap | `heap_init(capacity, min_heap)` | `heap_free(heap)` |
-| Hash Map | `hash_map_init(capacity)` | `hash_map_free(map)` |
-| Graph | `graph_init(vertex_count, edge_capacity)` | `graph_free(graph)` |
-| DSU | `dsu_init(n)` | `dsu_free(dsu)` |
-| Trie | `trie_init(capacity)` | `trie_free(trie)` |
-| Fenwick Tree | `fenwick_init(n)` | `fenwick_free(tree)` |
-| Segment Tree | `segment_tree_build(values, n)` | `segment_tree_free(tree)` |
+| Heap | `IntHeap_init(capacity, min_heap)` | `IntHeap_free(heap)` |
+| Hash Map | `IntHashMap_init(capacity)` | `IntHashMap_free(map)` |
+| Graph | `Graph_init(vertex_count, edge_capacity)` | `Graph_free(graph)` |
+| DSU | `Dsu_init(n)` | `Dsu_free(dsu)` |
+| Trie | `Trie_init(capacity)` | `Trie_free(trie)` |
+| Fenwick Tree | `FenwickTree_init(n)` | `FenwickTree_free(tree)` |
+| Segment Tree | `SegmentTree_init(n)` | `SegmentTree_free(tree)` |
 
 - 動態陣列以 `struct IntVector *vector = IntVector_init();` 建立。它會自行擴容，用完呼叫 `IntVector_destroy(vector)` 釋放容器與緩衝區。若題目要求回傳緩衝區，可先將 `vector->size` 存入 `*returnSize`，保存 `vector->data`，並將 `vector->data` 設為 `NULL`，再呼叫 `IntVector_destroy(vector)` 並回傳保存的指標。
 - `IntStack_init(capacity)` 和 `IntDeque_init(capacity)` 都會配置容器與固定容量的緩衝區，用完分別呼叫 `IntStack_free(stack)` 和 `IntDeque_free(deque)` 釋放兩者。
-- Heap 可用 `heap_push` 逐筆加入資料，或先填入 `heap->data` 的前 `count` 個元素，再用 `heap_build(heap, count)` 原地建堆。對於 `pop`、`top`、`get` 等回傳 `bool` 的操作，傳入有效的輸出指標，並在成功後讀取結果。
-- 單向串列的反轉與合併會改接原節點，合併的兩串列應各自有序且互不相交。偶數長度的 `list_middle` 回傳後半段的第一個節點。雙向串列以 `DListNode *sentinel = dlist_init();` 建立哨兵，`sentinel->next == sentinel` 表示空串列。插入前，節點應已脫離任何串列。用完先移除各節點，再呼叫 `free(sentinel)`。樹的遞迴走訪會使用 O(h) 呼叫堆疊。
+- Heap 可用 `IntHeap_push` 逐筆加入資料，或先填入 `heap->data` 的前 `count` 個元素，再用 `IntHeap_build(heap, count)` 原地建堆。對於 `pop`、`top`、`get` 等回傳 `bool` 的操作，傳入有效的輸出指標，並在成功後讀取結果。
+- 單向串列的反轉與合併會改接原節點，合併的兩串列應各自有序且互不相交。偶數長度的 `List_middle` 回傳後半段的第一個節點。雙向串列以 `struct DListNode *sentinel = DListNode_init();` 建立哨兵，`sentinel->next == sentinel` 表示空串列。插入前，節點應已脫離任何串列。用完先移除各節點，再呼叫 `free(sentinel)`。樹的遞迴走訪會使用 O(h) 呼叫堆疊。
 - 雜湊表容量可先取預計不同 key 數的兩倍以上。刪除會留下供插入重用的標記，大量刪除後查找可能變慢。當作 Set 時，所有 value 存 `1` 即可。
-- 圖與並查集的頂點從 `0` 開始編號。每條有向邊使用一個 edge 欄位，每條無向邊使用兩個。`graph_bfs(graph, start)` 回傳長度為 `vertex_count` 的距離陣列，用完以 `free` 釋放。`distance[v] == -1` 代表不可達，其他值是最少邊數。起點無效或配置失敗時回傳 `NULL`。`dsu_union` 回傳 `false` 代表兩個節點原本就在同一集合。
+- 圖與並查集的頂點從 `0` 開始編號。每條有向邊使用一個 edge 欄位，每條無向邊使用兩個。`Graph_bfs(graph, start)` 回傳長度為 `vertex_count` 的距離陣列，用完以 `free` 釋放。`distance[v] == -1` 代表不可達，其他值是最少邊數。起點無效或配置失敗時回傳 `NULL`。`Dsu_union` 回傳 `false` 代表兩個節點原本就在同一集合。
 - Trie 至少要有一個節點的容量給根。容量可按「1 加上所有待插入單字的長度總和」估算。插入時若字元超出 `a` 到 `z` 或容量不足，會回傳 `false`。
-- 線段樹建構時會讀取 `values` 的前 n 個元素，讀完後由呼叫端管理原陣列。線段樹與樹狀陣列皆使用零起始索引與半開區間 `[left, right)`，例如查索引 2 到 4 的總和時傳入 `(2, 5)`。線段樹可直接賦值，樹狀陣列要用新舊值的差量更新。請依題目上限確認差值及運算中的總和都在 `long long` 範圍內。
+- `SegmentTree_init(n)` 建立的所有值都是 0。要以 O(n) 載入初始陣列時，先將第 i 個值寫入 `tree->data[tree->size + i]`，再呼叫 `SegmentTree_build(tree)` 計算內部節點。只寫入葉節點而沒有呼叫 `build` 時，區間和會出錯。這種寫法也讓 `int` 陣列能直接載入 `long long` 的線段樹。線段樹與樹狀陣列皆使用零起始索引與半開區間 `[left, right)`，例如查索引 2 到 4 的總和時傳入 `(2, 5)`。線段樹可直接賦值，樹狀陣列要用新舊值的差量更新。請依題目上限確認差值及運算中的總和都在 `long long` 範圍內。
