@@ -1,37 +1,39 @@
-class TrieNode:
-    def __init__(self):
-        self.children = {}
-        self.is_end = False
-
 class Trie:
     def __init__(self):
-        self.root = TrieNode()
+        self.is_end = False
+        self.child: dict[str, "Trie"] = {}
 
     def insert(self, word: str) -> None:
-        node = self.root
-        # loop and insert (c in word) into trie
+        node = self
         for c in word:
-            # if c is not next character then insert c into trie
-            if c not in node.children:
-                node.children[c] = TrieNode()
-            # move to next node
-            node = node.children[c]
-        # set last node as end of word
+            if c not in node.child:
+                node.child[c] = Trie()
+            node = node.child[c]
+
         node.is_end = True
+        
 
     def search(self, word: str) -> bool:
-        node = self.root
+        node = self
         for c in word:
-            # c not in word
-            if c not in node.children:
+            if c not in node.child:
                 return False
-            node = node.children[c]
+            node = node.child[c]
+
         return node.is_end
 
     def startsWith(self, prefix: str) -> bool:
-        node = self.root
+        node = self
         for c in prefix:
-            if c not in node.children:
+            if c not in node.child:
                 return False
-            node = node.children[c]
+            node = node.child[c]
         return True
+        
+
+
+# Your Trie object will be instantiated and called as such:
+# obj = Trie()
+# obj.insert(word)
+# param_2 = obj.search(word)
+# param_3 = obj.startsWith(prefix)

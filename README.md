@@ -189,7 +189,7 @@
 | 367 | Easy | [Valid Perfect Square](easy/367.ValidPerfectSquare) | [python3](easy/367.ValidPerfectSquare/python3/solution.py) |
 | 371 | Medium | [Sum of Two Integers](medium/371.SumofTwoIntegers) | [c](medium/371.SumofTwoIntegers/c/solution.c) |
 | 372 | Medium | [Super Pow](medium/372.SuperPow) | [python3](medium/372.SuperPow/python3/solution.py) |
-| 374 | Easy | [Guess Number Higher or Lower](easy/374.GuessNumberHigherorLower) | [python3](easy/374.GuessNumberHigherorLower/python3/solution.py) |
+| 374 | Easy | [Guess Number Higher or Lower](easy/374.GuessNumberHigherorLower) | [c](easy/374.GuessNumberHigherorLower/c/solution.c), [python3](easy/374.GuessNumberHigherorLower/python3/solution.py) |
 | 380 | Medium | [Insert Delete GetRandom O(1)](medium/380.InsertDeleteGetRandomO1) | [python3](medium/380.InsertDeleteGetRandomO1/python3/solution.py) |
 | 382 | Medium | [Linked List Random Node](medium/382.LinkedListRandomNode) | [python3](medium/382.LinkedListRandomNode/python3/solution.py) |
 | 383 | Easy | [Ransom Note](easy/383.RansomNote) | [python3](easy/383.RansomNote/python3/solution.py) |
@@ -448,8 +448,10 @@
 | 2265 | Medium | [Count Nodes Equal to Average of Subtree](medium/2265.CountNodesEqualtoAverageofSubtree) | [c](medium/2265.CountNodesEqualtoAverageofSubtree/c/solution.c) |
 | 2285 | Medium | [Maximum Total Importance of Roads](medium/2285.MaximumTotalImportanceofRoads) | [python3](medium/2285.MaximumTotalImportanceofRoads/python3/solution.py) |
 | 2295 | Medium | [Replace Elements in an Array](medium/2295.ReplaceElementsinanArray) | [python3](medium/2295.ReplaceElementsinanArray/python3/solution.py) |
+| 2300 | Medium | [Successful Pairs of Spells and Potions](medium/2300.SuccessfulPairsofSpellsandPotions) | [python3](medium/2300.SuccessfulPairsofSpellsandPotions/python3/solution.py) |
 | 2319 | Easy | [Check if Matrix Is X-Matrix](easy/2319.CheckifMatrixIsXMatrix) | [python3](easy/2319.CheckifMatrixIsXMatrix/python3/solution.py) |
 | 2331 | Easy | [Evaluate Boolean Binary Tree](easy/2331.EvaluateBooleanBinaryTree) | [python3](easy/2331.EvaluateBooleanBinaryTree/python3/solution.py) |
+| 2336 | Medium | [Smallest Number in Infinite Set](medium/2336.SmallestNumberinInfiniteSet) | [c](medium/2336.SmallestNumberinInfiniteSet/c/solution.c) |
 | 2342 | Medium | [Max Sum of a Pair With Equal Sum of Digits](medium/2342.MaxSumofaPairWithEqualSumofDigits) | [c](medium/2342.MaxSumofaPairWithEqualSumofDigits/c/solution.c) |
 | 2348 | Medium | [Number of Zero-Filled Subarrays](medium/2348.NumberofZeroFilledSubarrays) | [python3](medium/2348.NumberofZeroFilledSubarrays/python3/solution.py) |
 | 2352 | Medium | [Equal Row and Column Pairs](medium/2352.EqualRowandColumnPairs) | [c](medium/2352.EqualRowandColumnPairs/c/solution.c), [python3](medium/2352.EqualRowandColumnPairs/python3/solution.py) |

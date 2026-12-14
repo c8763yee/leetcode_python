@@ -7,7 +7,6 @@
  * };
  */
 struct TreeNode* searchBST(struct TreeNode* root, int val) {
-    if (!root || root->val == val) return root;
-
-    return (struct TreeNode *)((uintptr_t)searchBST(root->left, val) | (uintptr_t)searchBST(root->right, val));
+    if (root == NULL || root->val == val) return root;
+    return searchBST(root->val < val ? root->right : root->left, val);
 }
